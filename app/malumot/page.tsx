@@ -40,6 +40,7 @@ export default function Page() {
         <span className="small">Taqrizchi: Qobilov M.N.</span>
       </div>
 
+      <div className="gcard">
       <details className="d">
         <summary>Baholash: nazariy</summary>
         <Grades kind="N" />
@@ -81,6 +82,7 @@ export default function Page() {
           ))}
         </div>
       </details>
+      </div>
     </section>
   );
 }

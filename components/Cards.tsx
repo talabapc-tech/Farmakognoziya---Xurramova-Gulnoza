@@ -26,7 +26,7 @@ export default function Cards() {
   }, []);
 
   return (
-    <div className="list">
+    <div className="gcard">
       {cardOrder.map((id) => {
         const c = cards[id];
         const isOpen = !!open[id];

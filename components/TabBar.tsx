@@ -43,7 +43,7 @@ export default function TabBar() {
       <div className="col">
         {TABS.map((t) => (
           <Link key={t.href} href={t.href} aria-current={path === t.href ? "page" : undefined}>
-            {t.icon}
+            <span className="ic">{t.icon}</span>
             {t.label}
           </Link>
         ))}

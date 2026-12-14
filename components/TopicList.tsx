@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { groupOf, topics } from "@/lib/data";
 import { hasLesson, topicHref } from "@/lib/lessons";
 import { useProgress } from "./ProgressProvider";
@@ -53,28 +53,37 @@ export default function TopicList() {
         ))}
       </div>
 
-      <div className="list">
-        {shown.length === 0 && <div className="empty">Mavzu topilmadi.</div>}
-        {shown.map((t, i) => {
-          const done = isDone(t.n);
-          const newSem = i === 0 || shown[i - 1].sem !== t.sem;
+      {shown.length === 0 && <div className="empty">Mavzu topilmadi.</div>}
+      <div className="semgrid">
+        {([3, 4] as const).map((sem) => {
+          const items = shown.filter((t) => t.sem === sem);
+          if (items.length === 0) return null;
           return (
-            <Fragment key={t.n}>
-              {newSem && <div className="sem">{t.sem === 3 ? "III" : "IV"} semestr</div>}
-              <Link href={topicHref(t.n)} className={`row ${t.type}${done ? " done" : ""}`}>
-                <span className="n">{t.n}</span>
-                <span>
-                  <span className="t">{t.title}</span>
-                  <span className="m">
-                    {t.type === "N" ? "Nazariy" : "Amaliy"} · {t.hours} soat{t.self > 0 ? ` · mustaqil ${t.self} s` : ""}
-                    {hasLesson(t.n) && <span className="badge-d">rasmli dars</span>}
-                  </span>
-                </span>
-                <span className="c" aria-hidden="true">
-                  ✓
-                </span>
-              </Link>
-            </Fragment>
+            <section key={sem}>
+              <div className="sem">
+                {sem === 3 ? "III" : "IV"} semestr <span>{items.length} ta mavzu</span>
+              </div>
+              <div className="gcard list">
+                {items.map((t) => {
+                  const done = isDone(t.n);
+                  return (
+                    <Link key={t.n} href={topicHref(t.n)} className={`row ${t.type}${done ? " done" : ""}`}>
+                      <span className="n">{t.n}</span>
+                      <span>
+                        <span className="t">{t.title}</span>
+                        <span className="m">
+                          {t.type === "N" ? "Nazariy" : "Amaliy"} · {t.hours} soat{t.self > 0 ? ` · mustaqil ${t.self} s` : ""}
+                          {hasLesson(t.n) && <span className="badge-d">rasmli dars</span>}
+                        </span>
+                      </span>
+                      <span className="c" aria-hidden="true">
+                        ✓
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
           );
         })}
       </div>
