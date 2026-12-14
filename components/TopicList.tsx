@@ -2,6 +2,7 @@
 
 import { Fragment, useMemo, useState } from "react";
 import { groupOf, topics } from "@/lib/data";
+import { hasLesson } from "@/lib/lessons";
 import { useProgress } from "./ProgressProvider";
 import TopicSheet from "./TopicSheet";
 
@@ -67,6 +68,7 @@ export default function TopicList() {
                   <span className="t">{t.title}</span>
                   <span className="m">
                     {t.type === "N" ? "Nazariy" : "Amaliy"} · {t.hours} soat{t.self > 0 ? ` · mustaqil ${t.self} s` : ""}
+                    {hasLesson(t.n) && <span className="badge-d">rasmli dars</span>}
                   </span>
                 </span>
                 <span className="c" aria-hidden="true">

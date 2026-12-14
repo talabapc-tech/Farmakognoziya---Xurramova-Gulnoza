@@ -36,7 +36,8 @@ const TABS: { href: string; label: string; icon: ReactNode }[] = [
 ];
 
 export default function TabBar() {
-  const path = (usePathname() || "/").replace(/\/$/, "") || "/";
+  const raw = (usePathname() || "/").replace(/\/$/, "") || "/";
+  const path = raw.startsWith("/dars") ? "/" : raw;
   return (
     <nav className="tabs" aria-label="Bo'limlar">
       <div className="col">

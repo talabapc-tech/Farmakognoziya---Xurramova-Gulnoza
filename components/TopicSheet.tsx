@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { groupOf, topics, TOTAL_TOPICS } from "@/lib/data";
+import { lessonNumberFor } from "@/lib/lessons";
 import { useProgress } from "./ProgressProvider";
 
 interface Props {
@@ -18,6 +19,7 @@ export default function TopicSheet({ n, onClose, onSelect }: Props) {
   const topic = topics[n - 1];
   const group = groupOf(topic.group);
   const done = isDone(n);
+  const lessonN = lessonNumberFor(n);
 
   useEffect(() => {
     const d = ref.current;
@@ -72,7 +74,12 @@ export default function TopicSheet({ n, onClose, onSelect }: Props) {
             <span>{topic.task}</span>
           </div>
         )}
-        <Link className="btn main" href={`/bilim/#k-${group.card}`}>
+        {lessonN !== null && (
+          <Link className="btn main" href={`/dars/${lessonN}/`}>
+            {lessonN === n ? "Rasmli darsni ochish" : `Nazariy darsni ochish (${lessonN}-mavzu)`}
+          </Link>
+        )}
+        <Link className={`btn${lessonN === null ? " main" : ""}`} href={`/bilim/#k-${group.card}`}>
           Bilim kartasini ochish
         </Link>
         <button type="button" className={`btn${done ? " ok" : ""}`} aria-pressed={done} onClick={() => toggle(n)}>
