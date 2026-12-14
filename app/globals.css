@@ -13,6 +13,7 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--f-b); -webkit-text-size-adjust: 100%; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--f-d); line-height: 1.2; text-wrap: balance; letter-spacing: -0.01em; }
@@ -192,18 +193,14 @@ main { padding-top: 40px; padding-bottom: calc(112px + env(safe-area-inset-botto
 .acc > button span { flex: 1; }
 .acc svg { transition: transform 0.15s; flex: none; color: var(--muted); }
 .acc.open > button svg { transform: rotate(180deg); }
-.acc .in { padding: 0 18px 18px; display: grid; gap: 10px; }
 .acc ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .acc li::marker { color: var(--leaf); }
 .note { font-size: 14px; color: var(--muted); background: var(--lugol-tint); border-radius: 14px; padding: 10px 12px; }
 .from { font: 400 12px var(--f-b); color: var(--muted); }
 .fg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.fc { min-height: 100px; border-radius: var(--r-md); border: 0; background: var(--card); padding: 14px; text-align: left; display: grid; align-content: center; gap: 4px; }
 .fc .k { font: 500 12px var(--f-b); color: var(--muted); }
 .fc .v { font: 700 16px/1.25 var(--f-d); }
 .fc .v.lat { font-family: var(--f-m); font-weight: 500; font-size: 14px; font-style: italic; overflow-wrap: anywhere; }
-.fc[aria-pressed="true"] { background: var(--leaf); color: var(--on-leaf); }
-.fc[aria-pressed="true"] .k { color: inherit; opacity: 0.85; }
 
 /* ---------- test ---------- */
 .quiz { background: var(--card); border-radius: var(--r-lg); padding: 22px 18px; display: grid; gap: 16px; }
@@ -254,9 +251,6 @@ details.d .in { padding: 0 18px 18px; display: grid; gap: 10px; font-size: 15px;
 .src .btn { min-height: 48px; font-size: 14px; }
 .small { font-size: 14px; color: var(--muted); }
 
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
 
 /* ---------- kompyuter: chap yon panel (One UI planshet/DeX) ---------- */
 @media (min-width: 900px) {
@@ -278,7 +272,6 @@ details.d .in { padding: 0 18px 18px; display: grid; gap: 10px; font-size: 15px;
   .title { font-size: 44px; }
   .search { max-width: 520px; }
 
-  .semgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .fg { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 
   .qsetup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -290,14 +283,277 @@ details.d .in { padding: 0 18px 18px; display: grid; gap: 10px; font-size: 15px;
   .qactions { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 
   .lhead h1 { font-size: 38px; max-width: 24ch; }
-  .lbody { grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
-  .toc { position: sticky; top: 24px; flex-direction: column; overflow: visible; padding: 0; gap: 6px; background: transparent; }
-  .toc a { border-radius: 20px; line-height: 1.25; padding: 12px 16px; }
-  .sect { scroll-margin-top: 24px; padding: 28px 28px; }
+  .toc { top: 0; padding-top: 12px; }
+  .sect { scroll-margin-top: 80px; padding: 28px 28px; }
   .lfoot { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .lfoot .pn { grid-column: 1 / -1; }
 
   .page.narrow { max-width: 760px; margin: 0; }
   .page.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .page.two > h1, .page.two > .box, .page.two > .gcard { grid-column: 1 / -1; }
+}
+
+/* ---------- juda keng ekran: ikki ustun ---------- */
+@media (min-width: 1200px) {
+  .semgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .lbody { grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .toc { top: 24px; flex-direction: column; overflow: visible; padding: 0; gap: 6px; background: transparent; }
+  .toc a { border-radius: 20px; line-height: 1.25; padding: 12px 16px; }
+  .sect { scroll-margin-top: 24px; }
+}
+
+/* =====================================================================
+   ANIMATSIYALAR (prefers-reduced-motion yoqilgan bo'lsa hammasi o'chadi)
+   ===================================================================== */
+@keyframes pageIn { from { opacity: 0; transform: translateY(18px); } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes slideRight { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes slideInX { from { opacity: 0; transform: translateX(28px); } }
+@keyframes slideUp { from { transform: translateY(100%); } }
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+@keyframes pulseOk { 0% { transform: scale(1); } 40% { transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(28, 111, 232, 0.45); } 100% { box-shadow: 0 0 0 16px rgba(28, 111, 232, 0); } }
+@keyframes growX { from { transform: scaleX(0); } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0 round 11px); } to { clip-path: inset(0 0 0 0 round 11px); } }
+@keyframes sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
+@keyframes arrowMove { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(6px); } }
+@keyframes iconPop { 0% { transform: scale(0.7) translateY(4px); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes fall { 0% { transform: translateY(-12vh) rotate(0); opacity: 1; } 100% { transform: translateY(112vh) rotate(var(--r)); opacity: 0.85; } }
+@keyframes dotPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+/* sahifa va sarlavhalar */
+.page { animation: pageIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.title { animation: slideRight 0.6s 0.05s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.sub { animation: fadeIn 0.6s 0.2s both; }
+.search { animation: riseIn 0.5s 0.1s both; }
+.chips .chip { animation: pop 0.4s both; }
+.lmeta .tag { animation: pop 0.45s both; }
+.back-link { animation: slideRight 0.4s both; }
+.lhead h1 { animation: riseIn 0.6s 0.05s both; }
+
+/* mavzu qatorlari, kartalar va boshqa ro'yxatlar: ketma-ket paydo bo'ladi */
+.row { animation: riseIn 0.5s both; animation-delay: 0.7s; }
+.acc, .fc, .pick, .qopt, .semgrid > section, .opts > .opt { animation: riseIn 0.5s both; }
+.sect > h2 .no { animation: pop 0.5s 0.1s both; }
+.expl { animation: riseIn 0.4s both; }
+.score { animation: pop 0.6s both; }
+
+/* logotip, hisoblagich, tab */
+.logo svg { animation: sway 4.5s ease-in-out infinite; transform-origin: 50% 100%; }
+.ring { animation: bump 0.5s both; }
+.tabs { animation: slideUp 0.55s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.tabs a[aria-current="page"] .ic svg { animation: iconPop 0.45s; }
+.tabs a:active .ic { transform: scale(0.9); }
+
+/* tugmalar: bosilganda siqiladi, ustiga borganda ko'tariladi */
+.btn, .chip, .pick, .opt, .row, .fc, .toc a, .acc > button, details.d summary { transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s, box-shadow 0.25s, color 0.2s, border-color 0.2s; }
+.btn:active, .chip:active, .pick:active, .opt:active:not([disabled]), .row:active, .fc:active { transform: scale(0.97); }
+.btn.main:hover { box-shadow: 0 8px 22px rgba(28, 111, 232, 0.3); transform: translateY(-1px); }
+.btn.main:active { transform: scale(0.97); box-shadow: none; }
+.row:hover { transform: translateX(3px); }
+.pick:hover, .chip:hover { transform: translateY(-1px); }
+.row.done .c { animation: pop 0.4s; }
+.btn.ok { animation: pulseRing 0.8s; }
+
+/* test: javob qaytishi */
+.q { animation: slideInX 0.4s both; }
+.opt.wrong { animation: shake 0.45s; }
+.opt.right { animation: pulseOk 0.5s; }
+.prog i { transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* bilim kartasi: silliq ochilish */
+.acc .accwrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.acc.open .accwrap { grid-template-rows: 1fr; }
+.acc .in { overflow: hidden; min-height: 0; opacity: 0; transition: opacity 0.3s; }
+.acc.open .in { opacity: 1; transition-delay: 0.08s; }
+.acc .inner { padding: 0 18px 18px; display: grid; gap: 10px; }
+.acc.open .inner li { animation: fadeDown 0.4s both; }
+details.d[open] > .in { animation: fadeDown 0.35s both; }
+
+/* lug'at: 3D aylanadigan karta */
+.fc { min-height: 100px; border: 0; background: none; padding: 0; perspective: 900px; text-align: left; border-radius: var(--r-md); }
+.fcin { display: grid; transition: transform 0.65s cubic-bezier(0.3, 0.1, 0.2, 1); transform-style: preserve-3d; }
+.fc.flipped .fcin { transform: rotateY(180deg); }
+.fc .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--r-md); padding: 14px; display: grid; align-content: center; gap: 4px; min-height: 100px; }
+.fc .front { background: var(--card); }
+.fc .back { background: var(--leaf); color: var(--on-leaf); transform: rotateY(180deg); }
+.fc .back .k { color: inherit; opacity: 0.85; }
+
+/* dars: o'qish chizig'i va mundarija */
+.readbar { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 4px; z-index: 60; pointer-events: none; }
+.readbar i { display: block; height: 100%; background: linear-gradient(90deg, #1c6fe8, #6fb0ff); transform: scaleX(0); transform-origin: left; border-radius: 0 4px 4px 0; transition: transform 0.12s linear; }
+.toc a[aria-current="true"] { background: var(--leaf); color: var(--on-leaf); }
+
+/* dars: bloklar ekranga kirganda ochiladi */
+html.motion .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+html.motion .reveal.in-view, html.no-wait .reveal { opacity: 1; transform: none; }
+
+/* grafikalar: blok ko'ringanda jonlanadi */
+.in-view .track i { transform-origin: left; animation: growX 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.in-view .cal .seg { transform-origin: left; animation: growX 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.in-view .flow li { animation: slideRight 0.5s both; }
+.in-view .flow .k { animation: pop 0.5s both; }
+.in-view .tree .root { animation: pop 0.55s both; }
+.in-view .tree .grp { animation: riseIn 0.55s both; }
+.in-view .tl li { animation: slideRight 0.5s both; }
+.in-view .tl li::before { animation: dotPulse 1.6s 0.6s 2; }
+.in-view .spec { animation: riseIn 0.55s both; }
+.in-view .cmp > div { animation: riseIn 0.55s both; }
+.in-view .react .chem { animation: pop 0.5s both; }
+.in-view .scale { animation: wipe 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.in-view .tbl tbody tr { animation: fadeDown 0.45s both; }
+.in-view .bl li { animation: slideRight 0.45s both; }
+.react .ar { display: inline-block; animation: arrowMove 1.6s ease-in-out infinite; }
+
+/* konfetti */
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 80; }
+.confetti i { position: absolute; top: 0; left: var(--x); width: 9px; height: 15px; border-radius: 2px; background: var(--c); animation: fall var(--d) linear var(--dl) both; }
+
+/* ketma-ket kechikishlar */
+.chips .chip:nth-child(1) { animation-delay: 150ms; }
+.chips .chip:nth-child(2) { animation-delay: 200ms; }
+.chips .chip:nth-child(3) { animation-delay: 250ms; }
+.chips .chip:nth-child(4) { animation-delay: 300ms; }
+.chips .chip:nth-child(5) { animation-delay: 350ms; }
+.chips .chip:nth-child(6) { animation-delay: 400ms; }
+.lmeta .tag:nth-child(1) { animation-delay: 100ms; }
+.lmeta .tag:nth-child(2) { animation-delay: 170ms; }
+.lmeta .tag:nth-child(3) { animation-delay: 240ms; }
+.lmeta .tag:nth-child(4) { animation-delay: 310ms; }
+.gcard.list > .row:nth-child(1) { animation-delay: 80ms; }
+.gcard.list > .row:nth-child(2) { animation-delay: 125ms; }
+.gcard.list > .row:nth-child(3) { animation-delay: 170ms; }
+.gcard.list > .row:nth-child(4) { animation-delay: 215ms; }
+.gcard.list > .row:nth-child(5) { animation-delay: 260ms; }
+.gcard.list > .row:nth-child(6) { animation-delay: 305ms; }
+.gcard.list > .row:nth-child(7) { animation-delay: 350ms; }
+.gcard.list > .row:nth-child(8) { animation-delay: 395ms; }
+.gcard.list > .row:nth-child(9) { animation-delay: 440ms; }
+.gcard.list > .row:nth-child(10) { animation-delay: 485ms; }
+.gcard.list > .row:nth-child(11) { animation-delay: 530ms; }
+.gcard.list > .row:nth-child(12) { animation-delay: 575ms; }
+.gcard.list > .row:nth-child(13) { animation-delay: 620ms; }
+.gcard.list > .row:nth-child(14) { animation-delay: 665ms; }
+.gcard > .acc:nth-child(1) { animation-delay: 100ms; }
+.gcard > .acc:nth-child(2) { animation-delay: 170ms; }
+.gcard > .acc:nth-child(3) { animation-delay: 240ms; }
+.gcard > .acc:nth-child(4) { animation-delay: 310ms; }
+.gcard > .acc:nth-child(5) { animation-delay: 380ms; }
+.gcard > .acc:nth-child(6) { animation-delay: 450ms; }
+.gcard > .acc:nth-child(7) { animation-delay: 520ms; }
+.gcard > .acc:nth-child(8) { animation-delay: 590ms; }
+.fg > .fc:nth-child(1) { animation-delay: 100ms; }
+.fg > .fc:nth-child(2) { animation-delay: 150ms; }
+.fg > .fc:nth-child(3) { animation-delay: 200ms; }
+.fg > .fc:nth-child(4) { animation-delay: 250ms; }
+.fg > .fc:nth-child(5) { animation-delay: 300ms; }
+.fg > .fc:nth-child(6) { animation-delay: 350ms; }
+.fg > .fc:nth-child(7) { animation-delay: 400ms; }
+.fg > .fc:nth-child(8) { animation-delay: 450ms; }
+.fg > .fc:nth-child(9) { animation-delay: 500ms; }
+.fg > .fc:nth-child(10) { animation-delay: 550ms; }
+.fg > .fc:nth-child(11) { animation-delay: 600ms; }
+.fg > .fc:nth-child(12) { animation-delay: 650ms; }
+.topic-pick > .pick:nth-child(1) { animation-delay: 150ms; }
+.topic-pick > .pick:nth-child(2) { animation-delay: 185ms; }
+.topic-pick > .pick:nth-child(3) { animation-delay: 220ms; }
+.topic-pick > .pick:nth-child(4) { animation-delay: 255ms; }
+.topic-pick > .pick:nth-child(5) { animation-delay: 290ms; }
+.topic-pick > .pick:nth-child(6) { animation-delay: 325ms; }
+.topic-pick > .pick:nth-child(7) { animation-delay: 360ms; }
+.topic-pick > .pick:nth-child(8) { animation-delay: 395ms; }
+.topic-pick > .pick:nth-child(9) { animation-delay: 430ms; }
+.topic-pick > .pick:nth-child(10) { animation-delay: 465ms; }
+.topic-pick > .pick:nth-child(11) { animation-delay: 500ms; }
+.topic-pick > .pick:nth-child(12) { animation-delay: 535ms; }
+.topic-pick > .pick:nth-child(13) { animation-delay: 570ms; }
+.topic-pick > .pick:nth-child(14) { animation-delay: 605ms; }
+.topic-pick > .pick:nth-child(15) { animation-delay: 640ms; }
+.topic-pick > .pick:nth-child(16) { animation-delay: 675ms; }
+.topic-pick > .pick:nth-child(17) { animation-delay: 710ms; }
+.topic-pick > .pick:nth-child(18) { animation-delay: 745ms; }
+.topic-pick > .pick:nth-child(19) { animation-delay: 780ms; }
+.topic-pick > .pick:nth-child(20) { animation-delay: 815ms; }
+.qsetup > .qopt:nth-child(1) { animation-delay: 60ms; }
+.qsetup > .qopt:nth-child(2) { animation-delay: 150ms; }
+.qsetup > .qopt:nth-child(3) { animation-delay: 240ms; }
+.semgrid > section:nth-child(1) { animation-delay: 100ms; }
+.semgrid > section:nth-child(2) { animation-delay: 220ms; }
+.opts > .opt:nth-child(1) { animation-delay: 120ms; }
+.opts > .opt:nth-child(2) { animation-delay: 190ms; }
+.opts > .opt:nth-child(3) { animation-delay: 260ms; }
+.opts > .opt:nth-child(4) { animation-delay: 330ms; }
+.acc.open .inner li:nth-child(1) { animation-delay: 150ms; }
+.acc.open .inner li:nth-child(2) { animation-delay: 210ms; }
+.acc.open .inner li:nth-child(3) { animation-delay: 270ms; }
+.acc.open .inner li:nth-child(4) { animation-delay: 330ms; }
+.acc.open .inner li:nth-child(5) { animation-delay: 390ms; }
+.acc.open .inner li:nth-child(6) { animation-delay: 450ms; }
+.acc.open .inner li:nth-child(7) { animation-delay: 510ms; }
+.acc.open .inner li:nth-child(8) { animation-delay: 570ms; }
+.in-view .brow:nth-child(1) .track i { animation-delay: 100ms; }
+.in-view .brow:nth-child(2) .track i { animation-delay: 210ms; }
+.in-view .brow:nth-child(3) .track i { animation-delay: 320ms; }
+.in-view .brow:nth-child(4) .track i { animation-delay: 430ms; }
+.in-view .brow:nth-child(5) .track i { animation-delay: 540ms; }
+.in-view .brow:nth-child(6) .track i { animation-delay: 650ms; }
+.in-view .brow:nth-child(7) .track i { animation-delay: 760ms; }
+.in-view .brow:nth-child(8) .track i { animation-delay: 870ms; }
+.in-view .cal > div:nth-child(2) .seg { animation-delay: 100ms; }
+.in-view .cal > div:nth-child(3) .seg { animation-delay: 220ms; }
+.in-view .cal > div:nth-child(4) .seg { animation-delay: 340ms; }
+.in-view .cal > div:nth-child(5) .seg { animation-delay: 460ms; }
+.in-view .cal > div:nth-child(6) .seg { animation-delay: 580ms; }
+.in-view .cal > div:nth-child(7) .seg { animation-delay: 700ms; }
+.in-view .cal > div:nth-child(8) .seg { animation-delay: 820ms; }
+.in-view .cal > div:nth-child(9) .seg { animation-delay: 940ms; }
+.in-view .flow li:nth-child(1), .in-view .flow li:nth-child(1) .k { animation-delay: 80ms; }
+.in-view .flow li:nth-child(2), .in-view .flow li:nth-child(2) .k { animation-delay: 220ms; }
+.in-view .flow li:nth-child(3), .in-view .flow li:nth-child(3) .k { animation-delay: 360ms; }
+.in-view .flow li:nth-child(4), .in-view .flow li:nth-child(4) .k { animation-delay: 500ms; }
+.in-view .flow li:nth-child(5), .in-view .flow li:nth-child(5) .k { animation-delay: 640ms; }
+.in-view .flow li:nth-child(6), .in-view .flow li:nth-child(6) .k { animation-delay: 780ms; }
+.in-view .flow li:nth-child(7), .in-view .flow li:nth-child(7) .k { animation-delay: 920ms; }
+.in-view .flow li:nth-child(8), .in-view .flow li:nth-child(8) .k { animation-delay: 1060ms; }
+.in-view .tree .grp:nth-child(1) { animation-delay: 120ms; }
+.in-view .tree .grp:nth-child(2) { animation-delay: 230ms; }
+.in-view .tree .grp:nth-child(3) { animation-delay: 340ms; }
+.in-view .tree .grp:nth-child(4) { animation-delay: 450ms; }
+.in-view .tree .grp:nth-child(5) { animation-delay: 560ms; }
+.in-view .tree .grp:nth-child(6) { animation-delay: 670ms; }
+.in-view .tree .grp:nth-child(7) { animation-delay: 780ms; }
+.in-view .tree .grp:nth-child(8) { animation-delay: 890ms; }
+.in-view .tl li:nth-child(1) { animation-delay: 80ms; }
+.in-view .tl li:nth-child(2) { animation-delay: 230ms; }
+.in-view .tl li:nth-child(3) { animation-delay: 380ms; }
+.in-view .tl li:nth-child(4) { animation-delay: 530ms; }
+.in-view .tl li:nth-child(5) { animation-delay: 680ms; }
+.in-view .tl li:nth-child(6) { animation-delay: 830ms; }
+.in-view .tl li:nth-child(7) { animation-delay: 980ms; }
+.in-view .spec:nth-child(1), .in-view .cmp > div:nth-child(1), .in-view .tbl tbody tr:nth-child(1), .in-view .bl li:nth-child(1) { animation-delay: 80ms; }
+.in-view .spec:nth-child(2), .in-view .cmp > div:nth-child(2), .in-view .tbl tbody tr:nth-child(2), .in-view .bl li:nth-child(2) { animation-delay: 170ms; }
+.in-view .spec:nth-child(3), .in-view .cmp > div:nth-child(3), .in-view .tbl tbody tr:nth-child(3), .in-view .bl li:nth-child(3) { animation-delay: 260ms; }
+.in-view .spec:nth-child(4), .in-view .cmp > div:nth-child(4), .in-view .tbl tbody tr:nth-child(4), .in-view .bl li:nth-child(4) { animation-delay: 350ms; }
+.in-view .spec:nth-child(5), .in-view .cmp > div:nth-child(5), .in-view .tbl tbody tr:nth-child(5), .in-view .bl li:nth-child(5) { animation-delay: 440ms; }
+.in-view .spec:nth-child(6), .in-view .cmp > div:nth-child(6), .in-view .tbl tbody tr:nth-child(6), .in-view .bl li:nth-child(6) { animation-delay: 530ms; }
+.in-view .spec:nth-child(7), .in-view .cmp > div:nth-child(7), .in-view .tbl tbody tr:nth-child(7), .in-view .bl li:nth-child(7) { animation-delay: 620ms; }
+.in-view .spec:nth-child(8), .in-view .cmp > div:nth-child(8), .in-view .tbl tbody tr:nth-child(8), .in-view .bl li:nth-child(8) { animation-delay: 710ms; }
+.in-view .react .chem:nth-child(1) { animation-delay: 150ms; }
+.in-view .react .chem:nth-child(2) { animation-delay: 270ms; }
+.in-view .react .chem:nth-child(3) { animation-delay: 390ms; }
+.in-view .react .chem:nth-child(4) { animation-delay: 510ms; }
+.in-view .react .chem:nth-child(5) { animation-delay: 630ms; }
+.in-view .react .side:last-child .chem { animation-delay: 700ms; }
+
+@media (min-width: 900px) {
+  .tabs { animation-name: slideRight; }
+  .readbar { left: 300px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Blocks from "@/components/lesson/Blocks";
 import LessonFooter from "@/components/lesson/LessonFooter";
+import { LessonToc, ReadProgress } from "@/components/Motion";
 import LessonQuiz from "@/components/lesson/LessonQuiz";
 import { lessonByN, lessons } from "@/lib/lessons";
 
@@ -30,6 +31,7 @@ export default async function Page({ params }: { params: Promise<{ n: string }> 
 
   return (
     <article className="page lesson" aria-label={`${lesson.n}-dars`}>
+      <ReadProgress />
       <Link className="back-link" href="/">
         ‹ Mavzular
       </Link>
@@ -45,14 +47,12 @@ export default async function Page({ params }: { params: Promise<{ n: string }> 
       </header>
 
       <div className="lbody">
-      <nav className="toc" aria-label="Dars bo'limlari">
-        {lesson.sections.map((s, k) => (
-          <a key={s.title} href={`#b${k + 1}`}>
-            {k + 1}. {s.title}
-          </a>
-        ))}
-        <a href={`#${quizId}`}>Savollar</a>
-      </nav>
+      <LessonToc
+        items={[
+          ...lesson.sections.map((x, k) => ({ id: `b${k + 1}`, label: `${k + 1}. ${x.title}` })),
+          { id: quizId, label: "Savollar" },
+        ]}
+      />
 
       <div className="lcontent">
       {lesson.sections.map((s, k) => (

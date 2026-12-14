@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Roboto, Roboto_Mono } from "next/font/google";
 import AppBar from "@/components/AppBar";
+import Motion from "@/components/Motion";
 import { ProgressProvider } from "@/components/ProgressProvider";
 import TabBar from "@/components/TabBar";
 import "./globals.css";
@@ -23,11 +24,21 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+/**
+ * Animatsiyalar faqat foydalanuvchi "harakatni kamaytirish"ni yoqmagan bo'lsa ishlaydi.
+ * Agar skriptlar yuklanmasa, 2,5 soniyadan keyin barcha yashirin bloklar ko'rsatiladi.
+ */
+const MOTION_SCRIPT = `try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){d.classList.add('no-wait')},2500)}}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="uz" className={`${body.variable} ${mono.variable}`}>
+    <html lang="uz" className={`${body.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
+      </head>
       <body>
         <ProgressProvider>
+          <Motion />
           <AppBar />
           <main className="col">{children}</main>
           <TabBar />

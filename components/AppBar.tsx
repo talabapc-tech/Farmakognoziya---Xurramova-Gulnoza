@@ -1,6 +1,7 @@
 "use client";
 
 import { TOTAL_TOPICS } from "@/lib/data";
+import { CountUp } from "./Motion";
 import { useProgress } from "./ProgressProvider";
 
 export default function AppBar() {
@@ -18,8 +19,8 @@ export default function AppBar() {
           <b>Farmakognoziya</b>
           <small>va botanika asoslari</small>
         </div>
-        <span className="ring" aria-live="polite" aria-label={`${done.length} ta mavzu o'zlashtirilgan`}>
-          {done.length} / {TOTAL_TOPICS}
+        <span key={done.length} className="ring" aria-live="polite" aria-label={`${done.length} ta mavzu o'zlashtirilgan`}>
+          <CountUp value={done.length} /> / {TOTAL_TOPICS}
         </span>
       </div>
     </header>

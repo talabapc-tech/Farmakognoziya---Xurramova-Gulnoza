@@ -5,7 +5,7 @@ const NOTE_LABEL = { muhim: "Muhim", ehtiyot: "Ehtiyot bo'ling", eslab: "Eslab q
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <figure className="blk">
+    <figure className="blk reveal">
       <figcaption>{title}</figcaption>
       {children}
     </figure>
@@ -23,14 +23,14 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
         switch (b.t) {
           case "p":
             return (
-              <p key={i} className="ptext">
+              <p key={i} className="ptext reveal">
                 {b.text}
               </p>
             );
 
           case "list":
             return (
-              <div key={i} className="blk">
+              <div key={i} className="blk reveal">
                 {b.title && <h4>{b.title}</h4>}
                 <ul className="bl">
                   {b.items.map((x) => (
@@ -42,7 +42,7 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
 
           case "note":
             return (
-              <div key={i} className={`call ${b.kind}`} role="note">
+              <div key={i} className={`call ${b.kind} reveal`} role="note">
                 <b>{NOTE_LABEL[b.kind]}</b>
                 <span>{b.text}</span>
               </div>

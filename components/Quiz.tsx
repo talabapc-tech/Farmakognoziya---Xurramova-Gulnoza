@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { bank, type BankQuestion } from "@/lib/bank";
 import { lessons } from "@/lib/lessons";
+import { Confetti, CountUp } from "./Motion";
 
 interface Item extends BankQuestion {
   /** Variantlar aralashtirilgandan keyingi to'g'ri javob indeksi. */
@@ -106,11 +107,12 @@ export default function Quiz() {
       pct >= 85 ? "A'lo natija." : pct >= 60 ? "Yaxshi. Xato qilingan mavzularni Bilim bo'limida va darslarda qayta ko'ring." : "Mavzu darslarini o'qib chiqib, testni qayta ishlang.";
     return (
       <div className="quiz" aria-live="polite">
+        {pct >= 85 && <Confetti />}
         <div className="qtop">
           <span>NATIJA · {label}</span>
         </div>
         <div className="score">
-          {score} / {items.length} <small>({pct}%)</small>
+          <CountUp value={score} from={0} /> / {items.length} <small>({pct}%)</small>
         </div>
         <p>{msg}</p>
         {wrong.length > 0 && (
@@ -163,8 +165,10 @@ export default function Quiz() {
       <div className="prog" aria-hidden="true">
         <i style={{ width: `${(index / items.length) * 100}%` }} />
       </div>
-      <div className="q">{q.q}</div>
-      <div className="opts">
+      <div className="q" key={`q${index}`}>
+        {q.q}
+      </div>
+      <div className="opts" key={`o${index}`}>
         {q.options.map((o, i) => {
           const state = answered ? (i === q.correct ? " right" : i === picked ? " wrong" : "") : "";
           return (

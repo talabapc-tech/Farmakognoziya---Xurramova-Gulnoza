@@ -9,7 +9,7 @@ function sourceList(id: CardId): string {
   return [...set].sort((a, b) => a - b).map((n) => `M${n}`).join(", ");
 }
 
-/** Bilim kartalari. `/bilim/#k-alk` kabi havola tegishli kartani ochadi. */
+/** Bilim kartalari. `/bilim/#k-alk` kabi havola tegishli kartani ochadi. Ochilish silliq (balandlik animatsiyasi). */
 export default function Cards() {
   const [open, setOpen] = useState<Partial<Record<CardId, boolean>>>({});
 
@@ -18,7 +18,7 @@ export default function Cards() {
       const id = window.location.hash.replace(/^#k-/, "") as CardId;
       if (!window.location.hash.startsWith("#k-") || !cards[id]) return;
       setOpen((o) => ({ ...o, [id]: true }));
-      window.setTimeout(() => document.getElementById(`k-${id}`)?.scrollIntoView({ block: "start" }), 50);
+      window.setTimeout(() => document.getElementById(`k-${id}`)?.scrollIntoView({ block: "start", behavior: "smooth" }), 80);
     };
     apply();
     window.addEventListener("hashchange", apply);
@@ -38,14 +38,18 @@ export default function Cards() {
                 <path d="M6 9l6 6 6-6" />
               </svg>
             </button>
-            <div className="in" id={`kb-${id}`} hidden={!isOpen}>
-              <ul>
-                {c.facts.map((f) => (
-                  <li key={f.text}>{f.text}</li>
-                ))}
-              </ul>
-              {c.note && <div className="note">{c.note}</div>}
-              <div className="from">Manba: {sourceList(id)} (Ma&apos;lumot bo&apos;limida)</div>
+            <div className="accwrap" id={`kb-${id}`} inert={!isOpen}>
+              <div className="in">
+                <div className="inner">
+                  <ul>
+                    {c.facts.map((f) => (
+                      <li key={f.text}>{f.text}</li>
+                    ))}
+                  </ul>
+                  {c.note && <div className="note">{c.note}</div>}
+                  <div className="from">Manba: {sourceList(id)} (Ma&apos;lumot bo&apos;limida)</div>
+                </div>
+              </div>
             </div>
           </div>
         );
