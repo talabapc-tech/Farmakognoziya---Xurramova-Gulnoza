@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body style="margin:0">
+<title>Farmakognoziya va botanika asoslari</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: telefon ilovasi ustuni. Yuqorida sarlavha, pastda 4 ta tab, mavzu tafsiloti pastdan chiqadigan oynada. */
+:root{
+  --paper:#EEF2EE; --card:#FBFCFA; --ink:#15221D; --muted:#4F5F56; --line:#D0DAD2;
+  --leaf:#1F5D46; --on-leaf:#FFFFFF; --tint:#E0EBE4;
+  --gentian:#4A3A9C; --gentian-tint:#E9E6F6; --lugol:#9C5207; --lugol-tint:#F6E9D8;
+  --ok:#1B7444; --ok-tint:#DDF0E4; --bad:#B3261E; --bad-tint:#F8E0DE; --bar:#F7FAF7;
+  --f-d:'Familjen Grotesk',system-ui,'Segoe UI',sans-serif;
+  --f-b:'IBM Plex Sans',system-ui,'Segoe UI',sans-serif;
+  --f-m:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1713; --card:#16211B; --ink:#E6EEE8; --muted:#A3B3A9; --line:#2C3C32;
+  --leaf:#72CFA2; --on-leaf:#0C1510; --tint:#1D2D25;
+  --gentian:#B1A5FF; --gentian-tint:#26233F; --lugol:#F2A650; --lugol-tint:#35261A;
+  --ok:#6FD39A; --ok-tint:#183326; --bad:#FF8F86; --bad-tint:#3A1D1B; --bar:#121C17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1713; --card:#16211B; --ink:#E6EEE8; --muted:#A3B3A9; --line:#2C3C32;
+  --leaf:#72CFA2; --on-leaf:#0C1510; --tint:#1D2D25;
+  --gentian:#B1A5FF; --gentian-tint:#26233F; --lugol:#F2A650; --lugol-tint:#35261A;
+  --ok:#6FD39A; --ok-tint:#183326; --bad:#FF8F86; --bad-tint:#3A1D1B; --bar:#121C17; color-scheme:dark}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--f-b);-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--f-d);line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gentian);outline-offset:2px;border-radius:8px}
+.col{max-width:600px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* yuqori panel */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:40}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bar);border-bottom:1px solid var(--line)}
+.bar .col{display:flex;align-items:center;gap:12px;min-height:64px}
+.logo{flex:none;width:40px;height:40px;border-radius:12px;background:var(--leaf);color:var(--on-leaf);display:grid;place-items:center}
+.bar b{display:block;font:700 18px/1.15 var(--f-d)}
+.bar small{display:block;font:400 12px/1.3 var(--f-m);color:var(--muted)}
+.ring{margin-left:auto;font:500 13px var(--f-m);background:var(--tint);color:var(--leaf);border-radius:999px;padding:8px 12px;white-space:nowrap}
+
+main{padding-top:18px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.page{display:grid;gap:14px}
+.title{font-size:26px}
+.sub{color:var(--muted);font-size:15px}
+
+/* pastki tab */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bar);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs .col{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-top:6px;padding-bottom:6px}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:14px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:500}
+.tabs a[aria-current="page"]{background:var(--tint);color:var(--leaf);font-weight:600}
+
+/* boshqaruv */
+.search{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 16px;font:inherit;color:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.chip[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;color:var(--ink);padding:0 16px;text-align:center}
+.btn.main{background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+:root[data-theme="dark"] .btn.ok{color:#0C1510}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.ok{color:#0C1510}}
+
+/* mavzular ro'yxati */
+.sem{font:600 13px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:8px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;min-height:72px;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px 14px}
+.row.N{--c:var(--gentian)} .row.A{--c:var(--lugol)}
+.row .n{font:500 14px var(--f-m);color:var(--muted);min-width:26px}
+.row .t{font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.row .m{font:400 12px var(--f-m);color:var(--muted);margin-top:4px}
+.row .c{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.row.done{background:var(--ok-tint)}
+.row.done .c{background:var(--ok);border-color:var(--ok);color:#fff}
+.empty{padding:28px 12px;text-align:center;color:var(--muted)}
+
+/* tafsilot oynasi */
+.back{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;max-width:600px;margin:0 auto;background:var(--card);border-radius:22px 22px 0 0;border:1px solid var(--line);max-height:88%;overflow-y:auto;overscroll-behavior:contain;
+  padding:10px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:grid;gap:14px;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 2px}
+.shead{display:flex;gap:10px;align-items:flex-start}
+.shead h2{font-size:20px;flex:1;overflow-wrap:anywhere}
+.x{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:500 12px/1 var(--f-m);padding:7px 9px;border-radius:7px;background:var(--paper);border:1px solid var(--line)}
+.tag.N{background:var(--gentian-tint);color:var(--gentian);border-color:transparent}
+.tag.A{background:var(--lugol-tint);color:var(--lugol);border-color:transparent}
+.kv{display:grid;gap:2px;font-size:15px}
+.kv b{font:500 12px var(--f-m);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* bilim */
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.acc > button{width:100%;min-height:60px;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;padding:12px 16px;font:600 17px/1.25 var(--f-d)}
+.acc > button span{flex:1}
+.acc svg{transition:transform .15s;flex:none}
+.acc.open > button svg{transform:rotate(180deg)}
+.acc .in{padding:0 16px 16px;display:grid;gap:10px}
+.acc ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.acc li::marker{color:var(--leaf)}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--lugol);padding:2px 0 2px 10px}
+.from{font:400 12px var(--f-m);color:var(--muted)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc{min-height:96px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px;text-align:left;display:grid;align-content:center;gap:4px}
+.fc .k{font:500 11px var(--f-m);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.fc .v{font:600 16px/1.25 var(--f-d)}
+.fc .v.lat{font-family:var(--f-m);font-weight:500;font-size:14px;font-style:italic;overflow-wrap:anywhere}
+.fc[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf)}
+.fc[aria-pressed="true"] .k{color:inherit;opacity:.85}
+
+/* test */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;display:grid;gap:14px}
+.qtop{display:flex;justify-content:space-between;font:500 13px var(--f-m);color:var(--muted)}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--leaf)}
+.q{font:600 21px/1.3 var(--f-d)}
+.opts{display:grid;gap:10px}
+.opt{min-height:56px;text-align:left;border-radius:14px;border:2px solid var(--line);background:var(--paper);padding:10px 14px;display:flex;gap:12px;align-items:center}
+.opt .l{flex:none;font:500 13px var(--f-m);width:28px;height:28px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:1px solid var(--line)}
+.opt .s{margin-left:auto;font-weight:700}
+.opt.right{background:var(--ok-tint);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-tint);border-color:var(--bad)}
+.expl{padding:12px 14px;border-radius:12px;background:var(--tint);font-size:15px}
+.score{font:700 56px/1 var(--f-d)}
+
+/* ma'lumot */
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;font-size:15px}
+details.d{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.d summary{min-height:60px;display:flex;align-items:center;padding:0 16px;font:600 17px var(--f-d);cursor:pointer;list-style:none}
+details.d summary::-webkit-details-marker{display:none}
+details.d summary::after{content:"+";margin-left:auto;font:500 24px var(--f-m);color:var(--leaf)}
+details.d[open] summary::after{content:"–"}
+details.d .in{padding:0 16px 16px;display:grid;gap:10px}
+.g{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;font-size:15px}
+.g b{font:700 30px/1 var(--f-d);color:var(--leaf)}
+.g.g2 b{color:var(--bad)}
+.src{display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.src:first-child{border-top:0;padding-top:0}
+.src h3{font-size:16px;overflow-wrap:anywhere}
+.badge{display:inline-block;font:500 12px/1 var(--f-m);padding:6px 8px;border-radius:6px;width:fit-content}
+.badge.full{background:var(--ok-tint);color:var(--ok)}
+.badge.part{background:var(--lugol-tint);color:var(--lugol)}
+.badge.cat{background:var(--gentian-tint);color:var(--gentian)}
+.src .btn{min-height:48px;font-size:14px}
+.small{font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="bar">
+  <div class="col">
+    <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27C5 13 13 5 27 5c0 14-8 22-22 22z"/><path d="M5 27 20 12M13 19h5M17 15h5M10 23h5"/></svg></div>
+    <div style="min-width:0"><b>Farmakognoziya</b><small>va botanika asoslari</small></div>
+    <span class="ring" id="ring" aria-live="polite">0 / 52</span>
+  </div>
+</header>
+
+<main class="col">
+
+<section class="page" id="v-mavzular" aria-label="Mavzular">
+  <div><h1 class="title">Mavzular</h1><p class="sub">52 mavzu. Bosing, ochiladi.</p></div>
+  <input class="search" id="q" type="search" placeholder="Qidirish: zig'ir, alkaloid, eman..." aria-label="Mavzuni qidirish" autocomplete="off">
+  <div class="chips" role="group" aria-label="Turi">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">Hammasi</button>
+    <button class="chip" type="button" data-f="N" aria-pressed="false">Nazariy</button>
+    <button class="chip" type="button" data-f="A" aria-pressed="false">Amaliy</button>
+    <button class="chip" type="button" data-f="D" aria-pressed="false">Qolganlari</button>
+  </div>
+  <div id="list" class="list"></div>
+</section>
+
+<section class="page" id="v-bilim" aria-label="Bilim" hidden>
+  <div><h1 class="title">Bilim</h1><p class="sub">Manbalardan yig'ilgan qisqa kartalar.</p></div>
+  <div id="cards" class="list"></div>
+  <h2 style="font-size:20px;padding-top:8px">Lotincha lug'at</h2>
+  <p class="sub">Kartani bosing, o'zbekchasi chiqadi.</p>
+  <div class="fg" id="fg"></div>
+</section>
+
+<section class="page" id="v-test" aria-label="Test" hidden>
+  <div><h1 class="title">Test</h1><p class="sub">13 savol. Har javobdan keyin izoh chiqadi.</p></div>
+  <div class="quiz" id="quiz" aria-live="polite"></div>
+</section>
+
+<section class="page" id="v-malumot" aria-label="Ma'lumot" hidden>
+  <div><h1 class="title">Ma'lumot</h1></div>
+  <div class="box">
+    <span><b>Tuzuvchi:</b> Xurramova Gulnoza, Farmatsiya fani o'qituvchisi</span>
+    <span>Shahrisabz Abu Ali ibn Sino nomidagi Jamoat salomatligi texnikumi</span>
+    <span>Mutaxassislik: 50910401 Farmatsiya ishi · Farmasevt assistenti · 2-bosqich</span>
+    <span><b>Soatlar:</b> jami 240. Nazariy 40, amaliy 128, mustaqil ish 72. III va IV semestrda 120 soatdan.</span>
+    <span class="small">Taqrizchi: Qobilov M.N.</span>
+  </div>
+  <details class="d"><summary>Baholash: nazariy</summary><div class="in" id="gN"></div></details>
+  <details class="d"><summary>Baholash: amaliy</summary><div class="in" id="gA"></div></details>
+  <details class="d"><summary>Manbalar (10 ta)</summary><div class="in">
+    <p class="small">Fayllar yuklanmadi, ochiq sahifalarda o'qildi. arxiv.uz matnlari foydalanuvchilar yuklagan, muallifi ko'rsatilmagan va eski ma'lumotlarni o'z ichiga oladi: darslik bilan solishtiring.</p>
+    <div id="srcs" style="display:grid;gap:12px"></div></div></details>
+  <details class="d"><summary>Dasturdagi asosiy adabiyotlar</summary><div class="in small" style="color:var(--ink);font-size:15px">
+    <span>M.K.Zufarova va boshq. Farmakognoziya va botanika asoslari amaliyoti. Toshkent, 2007.</span>
+    <span>X.X.Xolmatov, U.A.Axmedov, N.A.Musayeva. Farmakognoziya va botanika asoslari. Toshkent, 2007.</span>
+    <span>A.N.Yunusxo'jayev. Farmasevtik atamalarning ruscha-o'zbekcha izohli lug'ati. Toshkent, 2004.</span>
+    <span>A.F.Konev, L.S.Koneva. Narodnaya meditsina. Moskva, 2005.</span></div></details>
+</section>
+
+</main>
+
+<nav class="tabs" aria-label="Bo'limlar"><div class="col" id="tabs">
+  <a href="#mavzular"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Mavzular</a>
+  <a href="#bilim"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M9 8h6"/></svg>Bilim</a>
+  <a href="#test"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Test</a>
+  <a href="#malumot"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>Ma'lumot</a>
+</div></nav>
+
+<div id="sheetRoot"></div>
+
+<script>
+/* ---------- MA'LUMOTLAR ---------- */
+var GROUPS=[
+ {id:"kirish",t:"Kirish va tahlil asoslari",k:"tahlil"},{id:"poli",t:"Polisaxaridlar",k:"poli"},{id:"vit",t:"Vitaminli o'simliklar",k:"kam"},
+ {id:"lip",t:"Lipidlar",k:"kam"},{id:"terp",t:"Terpenoidlar",k:"tahlil"},{id:"alk",t:"Alkaloidlar",k:"alk"},{id:"glik",t:"Glikozidlar",k:"tio"},
+ {id:"mono",t:"Monoterpen glikozidlar",k:"tio"},{id:"yur",t:"Yurak glikozidlari",k:"tio"},{id:"sap",t:"Saponinlar",k:"tio"},
+ {id:"fen",t:"Fenolglikozidlar",k:"tan"},{id:"kum",t:"Kumarinlar",k:"tahlil"},{id:"ant",t:"Antratsen unumlari",k:"tahlil"},
+ {id:"fla",t:"Flavonoidlar",k:"tahlil"},{id:"osh",t:"Oshlovchi moddalar",k:"tan"},
+ {id:"kam",t:"Kam o'rganilgan moddalar va hayvon mahsulotlari",k:"kam"},{id:"anq",t:"Noma'lum mahsulotlarni aniqlash",k:"tahlil"}
+];
+/* [raqam, guruh, tur, soat, mustaqil, semestr, nom, mustaqil topshiriq] */
+var T=[
+[1,"kirish","N",2,2,3,"Farmakognoziya va botanika asoslari haqida tushuncha","Referat, boshqotirma, test savollari, yig'ma albom tayyorlash"],
+[2,"kirish","N",2,2,3,"Dorivor o'simlik mahsulotlarini tahlil qilish, tahlil turlari","Mavzuga oid amaliy ko'nikmalarni o'zlashtirish va takomillashtirish"],
+[3,"kirish","A",4,0,3,"Dorivor o'simlik mahsulotlaridan o'rtacha namuna olish usuli va mahsulotlarni qabul qilish qoidasi",""],
+[4,"kirish","A",4,0,3,"Dorivor o'simliklarni joylashtirish, markirovkalash, saqlash. Ombor zararkunandalari va ularga qarshi kurash choralari",""],
+[5,"poli","N",2,2,3,"Tarkibida polisaxaridlar to'plovchi dorivor o'simliklar va mahsulotlar","Mavzuga oid amaliy ko'nikmalarni o'zlashtirish"],
+[6,"poli","A",4,0,3,"Dengiz karami, zig'ir urug'i, katta zubturum barglari shilliq moddalariga qora tush va metilen ko'ki bilan, kraxmalga lyugol eritmasi bilan sifat reaksiya qilish, chinligini aniqlash",""],
+[7,"poli","A",4,0,3,"NTX bilan taqqoslash. Zig'ir urug'i poroshogidagi shilliq moddalarga, yog'larga Sudan III reaktivi bilan reaksiya qilish, chinligini aniqlash",""],
+[8,"vit","N",2,2,3,"Tarkibida vitamin bo'lgan dorivor o'simliklar va mahsulotlar","Referat tayyorlash"],
+[9,"vit","A",4,0,3,"Na'matak turlari, makkajo'xori, tirnoqgul, gazanda, jag'-jag', chakanda, qoraqat mahsulotlarining makroskopik tahlili",""],
+[10,"vit","A",4,0,3,"Na'matak turlari, makkajo'xori, tirnoqgul, gazanda, jag'-jag', chakanda, qoraqat mahsulotlarining mikroskopik tahlili",""],
+[11,"lip","N",2,2,3,"Tarkibida lipidlar bo'lgan dorivor o'simlik va mahsulotlar","Mavzuga oid amaliy ko'nikmalarni o'zlashtirish"],
+[12,"lip","A",4,0,3,"Kanakunjut, bodom, shaftoli, kungaboqar, zig'ir, paxta moylarining to'liq tavsifi. Baliq moyi, lanolin haqida ma'lumot berish",""],
+[13,"lip","A",4,0,3,"Bodom, kungaboqar, zig'ir, paxta moyi, lanolin mahsulotlarining makroskopik tahlili, NTXga taqqoslab sifati to'g'risida xulosa chiqarish",""],
+[14,"terp","N",2,6,3,"Tarkibida terpenoidlar saqlovchi dorivor o'simliklar va mahsulotlar","Mavzuga oid amaliy ko'nikmalarni o'zlashtirish"],
+[15,"terp","A",4,0,3,"Qalampir yalpiz, dorivor mavrak, marmarak, kashnich, arpabodiyon, dorixona ukropi urug'i mahsulotlarini makroskopik va mikroskopik to'liq tahlil qilish",""],
+[16,"terp","A",4,0,3,"Dorivor moychechak guli, evkalipt, valeriana ildizi mahsulotlarining tashqi ko'rinishi. Sariq andiz, bo'ymadaron, qayin bargi mahsulotlarini makroskopik tahlil qilish",""],
+[17,"alk","N",2,4,3,"Tarkibida alkaloid saqlovchi dorivor o'simliklar va mahsulotlar","Mavzuga oid amaliy ko'nikmalarni o'zlashtirish"],
+[18,"alk","A",4,0,3,"Cho'l va tog' efedrasi, mingdevona, belladonna, bangidevona, afsonak turlarining to'liq tavsifi. Isiriq, ituzum o'simliklarining qisqacha tasnifi",""],
+[19,"alk","A",4,0,3,"Qoncho'p, oddiy zirk, afsonak turlari o'simliklarining to'liq tavsifi",""],
+[20,"glik","N",2,6,3,"Tarkibida glikozidlar saqlovchi dorivor o'simliklar va mahsulotlar","Mavzuga oid test savollari tuzish"],
+[21,"glik","A",4,0,3,"Glikozid bo'lgan mahsulotlarni yig'ish, quritish, saqlash qoidalari, sinflarga bo'linishi, tibbiyotda qo'llanilishi",""],
+[22,"glik","A",4,0,3,"Qizil va yirik gulli angishvonagul bargi, marvaridgul va bahorgi adonis yer ustki qismi mahsulotlarining makroskopik va mikroskopik tahlili",""],
+[23,"mono","N",2,4,3,"Tarkibida monoterpen glikozidi saqlovchi dorivor o'simliklar va mahsulotlar","Referat tayyorlash"],
+[24,"mono","A",4,0,3,"Qoqi ildizi, uchbarg o'simliklari mahsulotini makroskopik tahlil qilish. Morfologik belgilarini o'rganish",""],
+[25,"yur","N",2,6,3,"Tarkibida kardiotonik ta'sirga ega bo'lgan yurak glikozidi saqlovchi dorivor o'simliklar va mahsulotlar","Referat, buklet, albom"],
+[26,"yur","A",4,0,3,"Biologik standartlash. Kardiotonik ta'sir etuvchi glikozidli mahsulotlarni tayyorlash, quritish, saqlash qoidalari",""],
+[27,"yur","A",4,0,4,"Bahorgi adonis yer ustki qismi mahsulotlarining makroskopik va mikroskopik tahlili",""],
+[28,"yur","A",4,0,4,"Marvaridgul o'simligi yer ustki qismi mahsulotlarining makroskopik va mikroskopik tahlili",""],
+[29,"sap","N",2,4,4,"Tarkibida saponin saqlovchi dorivor o'simliklar va mahsulotlar","Referat, buklet, albom"],
+[30,"sap","A",4,0,4,"Qizilmiya, shirinmiya turlarining lotincha nomlari. Makroskopik va mikroskopik tahlil qilish",""],
+[31,"sap","A",4,0,4,"Qizilmiya, shirinmiya o'simligi poroshogining makroskopik va mikroskopik tuzilishi. Jenshen va uning o'rinbosarlarining tahlili",""],
+[32,"fen","N",2,6,4,"Tarkibida fenolglikozid saqlovchi dorivor o'simliklar va mahsulotlar","Test, referat, albom"],
+[33,"fen","A",4,0,4,"Toloknyanka, brusnika barglari mahsulotlarining tashqi ko'rinishi. Temir kuporosi (FeSO₄) kristali bilan arbutinga reaksiya qilish",""],
+[34,"fen","A",4,0,4,"Toloknyanka, brusnika, uchrangli binafsha: kumarinlarga sifat reaksiyalari o'tkazish",""],
+[35,"kum","N",2,4,4,"Tarkibida kumarinlar saqlovchi dorivor o'simliklar va mahsulotlar","Test, referat, albom"],
+[36,"kum","A",4,0,4,"Kumarin saqlaydigan o'simliklardan tayyorlangan preparatlarning tibbiyotda qo'llanishi. Katta kella o'simligini to'liq tasvirlash",""],
+[37,"kum","A",4,0,4,"Kumarin saqlaydigan pasternak, oqquray o'simliklarini sxema bo'yicha to'liq tasvirlash",""],
+[38,"ant","N",2,6,4,"Tarkibida antratsen unumlari saqlovchi dorivor o'simliklar va mahsulotlar","Buklet, referat, albom"],
+[39,"ant","A",4,0,4,"Frangula po'stlog'i tarkibidagi antraglikozidlarga KOH eritmasi bilan reaksiya qilish. Mahsulot tarkibidagi aralashmalarni aniqlash",""],
+[40,"ant","A",4,0,4,"Tangut rovochi va otquloq ildizi mahsulotlarining tashqi ko'rinishini o'rganish. Antraglikozidlarga sifat reaksiyalari",""],
+[41,"fla","N",2,4,4,"Tarkibida flavonoidlar saqlovchi dorivor o'simliklar va mahsulotlar","Buklet, albom, test"],
+[42,"fla","A",4,0,4,"Flavonoid saqlaydigan mahsulotdan tayyorlangan preparatlarning tibbiyotda qo'llanishi",""],
+[43,"fla","A",4,0,4,"Do'lana turlari, bo'znoch guli, dala qirqbo'g'imi, achchiq toron, ittikanak yer ustki qismi mahsulotlarining makroskopik tahlili. Chinligi, tozaligi, davlat standarti talabiga javob berishini aniqlash",""],
+[44,"osh","N",2,3,4,"Tarkibida oshlovchi moddalar saqlovchi dorivor o'simliklar va mahsulotlar","Buklet, albom, test"],
+[45,"osh","N",2,3,4,"Oshlovchi birikmalarni o'rganish, ko'proq to'planishiga ta'sir qiluvchi omillar. Fizik-kimyoviy xossalar. Sinflarga bo'linishi","Buklet, albom, test"],
+[46,"osh","A",4,0,4,"Eman po'stlog'ining tashqi ko'rinishi, ko'ndalang kesimi va poroshogining mikroskopik tuzilishi",""],
+[47,"osh","A",4,0,4,"Zangvizorba, ilonsimon toron, g'ozpanja, chernika o'simliklarining tashqi ko'rinishini o'rganish. Mahsulotdagi aralashmalarni aniqlash",""],
+[48,"kam","N",2,2,4,"Tarkibi kam o'rganilgan biologik faol modda saqlovchi va hayvonlardan olinadigan dorivor o'simliklar va mahsulotlar","Referat tayyorlash"],
+[49,"kam","N",2,2,4,"Asalari mahsulotlari: asal, asalari zahari, asalari ona suti (propolis) va ularning xossalari","Referat tayyorlash"],
+[50,"kam","A",4,0,4,"Xalq tabobatida ishlatiladigan baliq yog'lari, zuluk, sut va sut mahsulotlari, asal, asalari zahari, propolis: to'liq tavsifi va chinligini aniqlash",""],
+[51,"anq","N",2,2,4,"Turli morfologik guruhga kiradigan noma'lum dorivor mahsulotlarni aniqlash","Referat tayyorlash"],
+[52,"anq","A",4,0,4,"Butun, yirik bo'laklarga bo'lingan, poroshoksimon va briket choy-yig'ma holidagi dorivor mahsulotlarni aniqlovchi kalit yordamida chinligini aniqlash",""]
+];
+
+var SRC=[
+{u:"https://arxiv.uz/uz/documents/referatlar/tibbiyot/farmakognoziya-o-quv-tizimidagi-alohida-fan-mavzusidagi-ma-ruza-uchun-uslubiy-qo-llanma",t:"Farmakognoziya: ma'ruza uchun uslubiy qo'llanma",w:"arxiv.uz · 2019",s:"full"},
+{u:"https://arxiv.uz/uz/documents/referatlar/tibbiyot/tarkibida-oshlovchi-moddalar-bo-lgan-o-simliklar-va-mahsulotlar-mavzusidagi-ma-ruza-uchun-uslubiy-qo-llanma",t:"Tarkibida oshlovchi moddalar bo'lgan o'simliklar va mahsulotlar",w:"arxiv.uz · 2019",s:"full"},
+{u:"https://arxiv.uz/uz/documents/referatlar/tibbiyot/tarkibida-polisaxaridlar-bo-lgan-dorivor-o-simliklar-va-mahsulotlar-mavzusidagi-ma-ruza-uchun-uslubiy-qo-llanma",t:"Tarkibida polisaxaridlar bo'lgan dorivor o'simliklar va mahsulotlar",w:"arxiv.uz · 2019",s:"full"},
+{u:"https://arxiv.uz/uz/documents/referatlar/tibbiyot/tarkibida-alkaloidlar-bo-lgan-dorivor-o-simliklar-va-mahsulotlar-mavzusidagi-ma-ruza-uchun-uslubiy-qo-llanma",t:"Tarkibida alkaloidlar bo'lgan dorivor o'simliklar va mahsulotlar",w:"arxiv.uz · 2019",s:"part",n:"Boshlang'ich yarmi (~45%) o'qildi."},
+{u:"https://arxiv.uz/uz/documents/referatlar/tibbiyot/dorivor-yig-mala-mavzusidagi-ma-ruza-uchun-uslubiy-qo-llanma",t:"Dorivor yig'mala mavzusidagi ma'ruza uchun uslubiy qo'llanma",w:"arxiv.uz · 2019",s:"full"},
+{u:"https://arxiv.uz/ru/documents/slaydlar/tibbiyot/tarkibi-kam-o-rganilgan-va-turli-guruhli-biologik-faol-moddalar-tioglikozidlar-sianoglikozidlar-saqlovchi-dorivor-o-simliklar-va-mahsulotlar",t:"Tioglikozidlar, sianoglikozidlar saqlovchi o'simliklar (taqdimot)",w:"arxiv.uz · 2024",s:"full",n:"Faqat matn o'qildi, rasmlar ko'rilmadi."},
+{u:"https://arxiv.uz/uz/documents/referatlar/tibbiyot/fitoterapiya-asoslari",t:"Fitoterapiya asoslari",w:"arxiv.uz · 2019",s:"part",n:"Asosiy qismi o'qildi, oxirgi ~20% faqat qisqartma ko'rinishida."},
+{u:"https://www.who.int/publications/i/item/9241546271",t:"WHO: Good agricultural and collection practices (GACP) for medicinal plants",w:"JSST · 2003 · 80 bet",s:"cat",n:"PDF'ga kirish rad etildi. Undan fakt olinmagan."},
+{u:"https://www.who.int/publications/i/item/9789241500739",t:"WHO: Quality control methods for herbal materials",w:"JSST · 2011 · 187 bet",s:"cat",n:"PDF'ga kirish rad etildi. Undan fakt olinmagan."},
+{u:"https://www.intechopen.com/books/8290",t:"Pharmacognosy: Medicinal Plants (ochiq nashr)",w:"IntechOpen · 2019 · 320 bet",s:"cat",n:"Faqat bob nomlari o'qildi."}
+];
+var STAT={full:"To'liq o'qildi",part:"Qisman o'qildi",cat:"Faqat katalog sahifasi"};
+
+/* bilim kartalari: [sarlavha, [ [matn, [manba]] ], izoh ] */
+var K={
+tarix:["Fan va uning tarixi",[
+ ["Farmakognoziya nomi yunoncha pharmakon (dori) va gnosis (bilim) so'zlaridan olingan. U XIX asrda alohida fan sifatida shakllangan.",[1]],
+ ["Beruniyning \"Saydana\" asari XI asrda yozilgan va farmakognoziya fanining dastlabki bosqichi hisoblanadi. Ibn Sinoning \"Al-Qonun\" asari ham dorivor o'simliklarni tavsiflaydi.",[7,1]],
+ ["Tibbiyotda hozir ham keng ishlatiladigan dorilarning taxminan 40 foizi o'simliklardan olinadi (manbadagi eski ko'rsatkich).",[1]]
+],"Manbalarda o'simliklar soni turlicha berilgan, shu sabab aniq raqam keltirilmadi."],
+yig:["Yig'ish, quritish, standartlash",[
+ ["Faol moddalar a'zo va davrga bog'liq to'planadi: yer ustki qismlar gullash davrida, meva va urug' to'liq pishganda, yer osti a'zolari vegetatsiya oxirida (ko'pincha kech kuzda).",[1]],
+ ["Kurtak: erta bahorda, barglar ochilmasdan. Po'stloq: erta bahorda, shira yurganda. Barg: gullashdan oldin yoki gullash paytida. Gul: gullash boshida. O't: gullash vaqtida.",[1,7]],
+ ["Yer ustki qismlar shudring qurigandan keyin kesiladi.",[7]],
+ ["Gul, barg, o't va kurtak soyada, shamollatiladigan joyda quritiladi. Meva, urug', po'stloq, ildiz, ildizpoya, tuganak va piyoz ochiq quyoshda quritiladi.",[7]],
+ ["Tabiiy zaxirani saqlash uchun 10–30 foiz o'simlik urug'lanishi va tiklanishi uchun qoldiriladi. Yer ustki a'zolardan taxminan 1/3, yer osti a'zolaridan 1/10–1/8 qismi olinadi.",[1]],
+ ["Quritilgan mahsulot standart holatga keltiriladi, qadoqlanadi va yorliq yopishtiriladi (GOST).",[1]]
+],"Manbadagi quritish haroratlari matni o'qib bo'lmaydigan darajada buzilgan, shuning uchun harorat chegaralari keltirilmadi."],
+tahlil:["Namuna olish va sifat ko'rsatkichlari",[
+ ["Yig'ma uchun o'rtacha analitik namuna 10 g. Qismlari ko'z va lupa bilan ajratiladi. Mayda mahsulotdan 25–30 ta bir xil bo'lak mikroskopda ko'riladi.",[5]],
+ ["Tekshiriladigan ko'rsatkichlar: asosiy faol modda miqdori, namlik, umumiy kul, HCl da erimaydigan kul, maydalik darajasi, organik va mineral aralashmalar.",[5]],
+ ["Yig'ma komponentlari maydalanib 0,18 mm li elakdan o'tkaziladi. Efir moylari 1:10 spirtli eritma sifatida sepiladi.",[5]],
+ ["Yig'ma qadoqlashdan oldin Farmakopeya qo'mitasi tasdiqlagan vaqtinchalik farmakopeya maqolasi (VFM) bo'lishi kerak.",[5]]
+],"Ombor zararkunandalari bo'yicha o'qilgan manbalarda ma'lumot topilmadi. Bu mavzu uchun darslikka qarang."],
+poli:["Polisaxaridlar va shilliq moddalar",[
+ ["Gomoglikanlarga kraxmal, inulin, kletchatka, geteroglikanlarga shilliq moddalar va yelimlar kiradi. Pektinlar galakturon kislota birliklaridan tuzilgan.",[3]],
+ ["Kraxmal yod bilan ko'k rang beradi. Manbalari: kartoshka (Amylum Solani), bug'doy (A. Tritici), makkajo'xori (A. Maydis), guruch (A. Oryzae).",[3]],
+ ["Inulin Asteraceae oilasi ildizlarida to'planadi (sikoriy, qoqi o't).",[3]],
+ ["Zig'ir urug'ida 5–12% shilliq va 30–48% quriydigan moy bor. U suvda 1:30 nisbatda bo'kadi.",[3]],
+ ["Laminariya (dengiz karami): laminarin 30% gacha, alginat kislota ~25%, yod 2,7–3%.",[3]],
+ ["Shilliq moddalarni aniqlash: ishqor bilan sariq rang; metilen ko'ki yoki CuSO₄ va NaOH shilliq hujayralarni to'q ko'k bo'yaydi.",[3]]
+],""],
+tan:["Oshlovchi moddalar (tanidlar)",[
+ ["Tanidlar molekulyar massasi taxminan 500–3000 bo'lgan polifenollar. 500 dan kichik bo'lsa bog'lanish kuchsiz, 3000 dan katta bo'lsa kollagenga kira olmaydi.",[2]],
+ ["Ikki sinf: gidrolizlanuvchi (galloil- va ellagitaninlar) va kondensirlangan (katexin asosida).",[2]],
+ ["Tanin miqdori: Gallae tursicae 50–60%, Cortex Quercus (eman po'stlog'i) 7–20%, Polygonum bistorta ildizpoyasi 15–25%, Potentilla erecta ildizpoyasi 15–30%, Fructus myrtilli (chernika mevasi) 12% gacha.",[2]],
+ ["Sifat reaksiyasi: 10% suvli ajratma FeCl₃ bilan qora-yashil yoki qora-ko'k rang beradi. 1% jelatin eritmasi cho'kma hosil qiladi.",[2]],
+ ["Miqdoriy aniqlash: permanganatometriya (Levental–Kursanov usuli, indigosulfokislota indikatori).",[2]],
+ ["Ta'siri: qabul qiluvchi, antiseptik, qon to'xtatuvchi. Stomatit, gingivit, kuyish va yaralarda ishlatiladi.",[2]]
+],"Tanin foizlari manbada oraliq qiymat; xom ashyo partiyasiga qarab o'zgaradi."],
+alk:["Alkaloidlar",[
+ ["Alkaloidlar azot saqlovchi, asos xossali, kuchli fiziologik ta'sirli organik birikmalar. Yuqori o'simlik oilalarining taxminan 40 foizida uchraydi.",[4]],
+ ["Morfinni 1806-yilda Sertyurner kristall holda ajratgan.",[4]],
+ ["Alkaloidlar 11 ta tuzilish sinfiga bo'linadi (tropan, xinolin, izoxinolin, indol, purin va boshqalar).",[4]],
+ ["Umumiy cho'ktiruvchi reaktivlar: Vagner, Mayer, Dragendorf, Bertran, Sonnenshteyn, Sheybler. Alkaloid 2% sirka kislotali ajratmada tekshiriladi.",[4]],
+ ["Belladonna bargi: namlik ko'pi bilan 13%, umumiy kul ko'pi bilan 15%, alkaloid kamida 0,3%.",[4]],
+ ["Bangidevona (Hyoscyamus niger) bargi: namlik ko'pi bilan 14%, kul ko'pi bilan 20%, alkaloid kamida 0,05%.",[4]],
+ ["Tropan alkaloidlari Fromme usulida aniqlanadi: 1 ml 0,02 N HCl = 0,00578 g giossiamin.",[4]]
+],"Me'yor raqamlari eski farmakopeya asosida. Amaldagi me'yoriy hujjat bilan solishtiring."],
+tio:["Tio- va sianoglikozidlar",[
+ ["Tioglikozidlar S-glikozidlar bo'lib, tioglikozidaza ta'sirida parchalanadi. Misol: sarimsoq, piyoz, xantal.",[6]],
+ ["Qora xantal (Brassica nigra) urug'ida sinigrin bor. Mirozinaza uni glyukoza, kaliy bisulfat va allilizotiotsianatga parchalaydi. Preparat: xantal qog'ozi (Sinapismata).",[6]],
+ ["Sianoglikozidlardan tibbiyotda faqat amigdalin ishlatiladi. Achchiq bodom urug'ida taxminan 3% amigdalin va emulsin bor.",[6]],
+ ["Amigdalin gidrolizida 2 molekula glyukoza, sianid kislota (HCN) va benzaldegid hosil bo'ladi.",[6]],
+ ["Sifat reaksiyasi: ezilgan urug' suv bilan achchiq bodom hidi chiqaradi. Konsentrlangan H₂SO₄ qo'shilsa pushti rang paydo bo'ladi.",[6]],
+ ["Zaharli: 5–10 ta urug' bolani zaharlashi mumkin. Achchiq bodom suvida umumiy HCN 0,09–0,11% dan oshmasligi kerak.",[6]]
+],""],
+kam:["Kam o'rganilgan va boshqa mahsulotlar",[
+ ["Maymunjon (Fructus Rubi idaei): meva qo'lda teriladi, 2,5–3,5 sm qalinlikda yoyilib 50–60 °C da quritiladi, qorayganlari tanlab olinadi. Organik kislotalar 22% gacha, C vitamini 45 mg% gacha.",[6]],
+ ["Levzeya (Rhaponticum carthamoides): ildizpoyasi avgust–sentabrda qazib olinadi. Tarkibida fitoekdizonlar bor, tonik sifatida ishlatiladi.",[6]],
+ ["Ortosifon (buyrak choyi) bargi siydik haydovchi sifatida damlama holida ishlatiladi.",[6]],
+ ["Uy sharoitida damlama va qaynatma 1–3 kun saqlanadi, chunki tez buziladi. Ko'pchilik o'simliklar uchun nisbat 1:10.",[7]]
+],"Nisbat va muddatlar xalq tabobati uchun umumiy qoida. Zaharli o'simliklarda nisbat boshqacha."]
+};
+var KORDER=["tarix","yig","tahlil","poli","tan","alk","tio","kam"];
+
+var LUG=[
+["Folium Belladonnae","belladonna bargi"],["Folium Menthae","yalpiz bargi"],["Semen Lini","zig'ir urug'i"],
+["Cortex Quercus","eman po'stlog'i"],["Fructus Rubi idaei","maymunjon mevasi"],["Oleum Ricini","kanakunjut moyi"],
+["Amylum Maydis","makkajo'xori kraxmali"],["Amylum Solani","kartoshka kraxmali"],["Folia Plantaginis majoris","katta zubturum bargi"],
+["Sinapismata","xantal qog'ozi"],["Fructus myrtilli","chernika mevasi"],["Gallae tursicae","turk gallasi (tanin manbai)"]
+];
+
+var QZ=[
+["Farmakognoziya so'zi qaysi yunoncha so'zlardan olingan?",["pharmakon va gnosis","phyton va therapia","botane va logos","aroma va gnosis"],0,"Pharmakon — dori, gnosis — bilim."],
+["Yer osti a'zolari (ildiz, ildizpoya) qachon yig'iladi?",["Gullash boshida","Vegetatsiya oxirida, ko'pincha kech kuzda","Erta bahorda shira yurganda","Faqat yozning o'rtasida"],1,"Yer osti a'zolarida faol moddalar vegetatsiya oxirida ko'p to'planadi."],
+["Quyidagilardan qaysi biri soyada quritiladi?",["Ildiz","Po'stloq","Gul va barg","Urug'"],2,"Gul, barg, o't va kurtak soyada, shamollatiladigan joyda quritiladi."],
+["Tabiiy zaxirani saqlash uchun o'simliklarning necha foizi qoldiriladi?",["1–2%","10–30%","50–60%","80% dan ko'p"],1,"10–30% o'simlik urug'lanish va tiklanish uchun qoldiriladi."],
+["Kraxmalga yod eritmasi qanday rang beradi?",["Qizil","Sariq","Ko'k","Yashil"],2,"Kraxmal yod bilan ko'k rang beradi."],
+["Zig'ir urug'ida shilliq moddalar qancha bo'ladi?",["5–12%","30–48%","60–70%","1% dan kam"],0,"Shilliq 5–12%, quriydigan moy esa 30–48%."],
+["Tanidlarning molekulyar massasi taxminan qancha?",["50–100","500–3000","10 000 dan ko'p","100 000 dan ko'p"],1,"Taxminan 500–3000: undan kichigi kuchsiz bog'lanadi, kattasi kollagenga kira olmaydi."],
+["Tanidlarni aniqlash uchun FeCl₃ qanday rang beradi?",["Qora-yashil yoki qora-ko'k","Och pushti","Rangsiz","To'q qizil"],0,"10% suvli ajratma FeCl₃ bilan qora-yashil yoki qora-ko'k rang beradi."],
+["Qaysi biri alkaloidlarni aniqlovchi umumiy reaktiv?",["Dragendorf reaktivi","Lyugol eritmasi","Sudan III","Metilen ko'ki"],0,"Dragendorf, Vagner va Mayer reaktivlari alkaloidlar uchun umumiy."],
+["Belladonna bargida alkaloid miqdori kamida qancha bo'lishi kerak?",["0,05%","0,3%","3%","13%"],1,"Manbada kamida 0,3% deb berilgan (namlik ≤13%, kul ≤15%)."],
+["Amigdalin gidrolizida nima hosil bo'ladi?",["Faqat glyukoza","2 glyukoza, HCN va benzaldegid","Allilizotiotsianat","Kraxmal va yog'"],1,"2 molekula glyukoza + sianid kislota + benzaldegid."],
+["Qora xantal urug'idagi sinigrinni mirozinaza nimaga parchalaydi?",["Atropin va giossiamin","Glyukoza, kaliy bisulfat va allilizotiotsianat","Amigdalin va emulsin","Inulin va pektin"],1,"Bu tioglikozid reaksiyasi; preparat — xantal qog'ozi."],
+["Yig'ma uchun o'rtacha analitik namuna qancha olinadi?",["1 g","10 g","100 g","1 kg"],1,"Manbada 10 g deb ko'rsatilgan; mayda mahsulotdan 25–30 bo'lak mikroskopga olinadi."]
+];
+
+var GRADES={
+N:[["5","Darsda faol qatnashgan, konspekti to'liq, bilim doirasi keng, javoblari to'liq va aniq."],["4","Konspekti to'liq, javoblari to'liq emas, ayrim savollarni mustaqil yecha olmaydi."],["3","Konspekti to'liq emas, nazariy bilim doirasi past, darsda qatnashishi passiv."],["2","Darsga tayyor emas, dars jarayonida qatnashmaydi, konspekt yozmagan, savollarga javob bera olmaydi."]],
+A:[["5","Nazariy bilimlarni amaliyotga tatbiq qila oladi, mustaqil fikrlaydi, amaliy ko'nikmalarni to'liq bajara oladi, kundalik daftarlari to'liq."],["4","Nazariy bilimlari to'liq, amaliy ko'nikmalarni to'liq mustaqil bajara olmaydi, albomlari yo'q, daftarlari to'liq."],["3","Nazariy bilimlari to'liq emas, amaliy ko'nikmalarni qiyinchilik bilan bajara oladi, albomlari to'liq emas."],["2","Darsga tayyor emas, savollarga javob bera olmaydi, amaliy ko'nikmalarni bajara olmaydi, daftarlari to'liq emas."]]
+};
+
+/* ---------- YORDAMCHI ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k))}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function grp(id){return GROUPS.filter(function(g){return g.id===id})[0]}
+
+/* ---------- TABLAR ---------- */
+var VIEWS=["mavzular","bilim","test","malumot"];
+function route(){
+  var h=(location.hash||"#mavzular").slice(1); if(VIEWS.indexOf(h)<0)h="mavzular";
+  VIEWS.forEach(function(v){$("#v-"+v).hidden=(v!==h)});
+  $$("#tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  closeSheet(); window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- MAVZULAR ---------- */
+var done=store("farm-done")||[]; if(!Array.isArray(done))done=[];
+var fType="all",fText="";
+function progress(){$("#ring").textContent=done.length+" / 52"}
+function renderList(){
+  var out="",lastSem=0,n=0;
+  T.forEach(function(t){
+    var isDone=done.indexOf(t[0])>-1;
+    if(fType==="N"&&t[2]!=="N")return; if(fType==="A"&&t[2]!=="A")return; if(fType==="D"&&isDone)return;
+    if(fText&&(t[6]+" "+grp(t[1]).t).toLowerCase().indexOf(fText)<0)return;
+    if(t[5]!==lastSem){lastSem=t[5];out+='<div class="sem">'+(t[5]===3?"III":"IV")+' semestr</div>'}
+    n++;
+    out+='<button type="button" class="row '+t[2]+(isDone?' done':'')+'" data-t="'+t[0]+'"><span class="n">'+t[0]+'</span><span><span class="t">'+esc(t[6])+'</span><span class="m" style="display:block">'+(t[2]==="N"?"Nazariy":"Amaliy")+' · '+t[3]+' soat'+(t[4]?' · mustaqil '+t[4]+' s':'')+'</span></span><span class="c" aria-hidden="true">✓</span></button>';
+  });
+  $("#list").innerHTML=out||'<div class="empty">Mavzu topilmadi.</div>';
+  progress();
+}
+$("#q").addEventListener("input",function(){fText=this.value.trim().toLowerCase();renderList()});
+$$("[data-f]").forEach(function(c){c.addEventListener("click",function(){fType=c.getAttribute("data-f");$$("[data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===c)});renderList()})});
+$("#list").addEventListener("click",function(e){var b=e.target.closest(".row");if(b)openSheet(+b.getAttribute("data-t"),b)});
+
+/* ---------- TAFSILOT OYNASI ---------- */
+var lastFocus=null,cur=0;
+function sheetHtml(num){
+  var t=T[num-1],g=grp(t[1]),isDone=done.indexOf(num)>-1;
+  return '<div class="back" id="back"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Mavzu '+num+'"><div class="grab"></div>'+
+  '<div class="shead"><h2>'+num+'. '+esc(t[6])+'</h2><button class="x" type="button" id="xBtn" aria-label="Yopish"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+  '<div class="tags"><span class="tag '+t[2]+'">'+(t[2]==="N"?"Nazariy":"Amaliy")+' · '+t[3]+' soat</span>'+(t[4]?'<span class="tag">Mustaqil · '+t[4]+' soat</span>':'')+'<span class="tag">'+(t[5]===3?"III":"IV")+' semestr</span></div>'+
+  '<div class="kv"><b>Bo\'lim</b><span>'+esc(g.t)+'</span></div>'+
+  (t[7]?'<div class="kv"><b>Mustaqil ish topshirig\'i</b><span>'+esc(t[7])+'</span></div>':'')+
+  '<button class="btn main" type="button" id="kBtn">Bilim kartasini ochish</button>'+
+  '<button class="btn'+(isDone?' ok':'')+'" type="button" id="dBtn" aria-pressed="'+isDone+'">'+(isDone?'✓ O\'zlashtirildi':'O\'zlashtirdim')+'</button>'+
+  '<div class="pn"><button class="btn" type="button" id="pBtn"'+(num===1?' disabled':'')+'>‹ Oldingi</button><button class="btn" type="button" id="nBtn"'+(num===52?' disabled':'')+'>Keyingi ›</button></div></div>';
+}
+function openSheet(num,from){
+  cur=num; if(from)lastFocus=from;
+  $("#sheetRoot").innerHTML=sheetHtml(num);
+  document.body.style.overflow="hidden";
+  $("#xBtn").focus({preventScroll:true});
+}
+function closeSheet(){
+  if(!$("#back"))return;
+  $("#sheetRoot").innerHTML=""; document.body.style.overflow="";
+  var el=lastFocus&&$('[data-t="'+cur+'"]'); if(el)el.focus({preventScroll:true});
+}
+$("#sheetRoot").addEventListener("click",function(e){
+  if(e.target.id==="back"||e.target.closest("#xBtn")){closeSheet();return}
+  if(e.target.closest("#dBtn")){
+    var ix=done.indexOf(cur); if(ix>-1)done.splice(ix,1);else done.push(cur);
+    store("farm-done",done); renderList(); $("#sheetRoot").innerHTML=sheetHtml(cur); $("#dBtn").focus({preventScroll:true}); return}
+  if(e.target.closest("#pBtn")&&cur>1){openSheet(cur-1);$("#pBtn")&&$("#pBtn").focus({preventScroll:true});return}
+  if(e.target.closest("#nBtn")&&cur<52){openSheet(cur+1);return}
+  if(e.target.closest("#kBtn")){var k=grp(T[cur-1][1]).k;closeSheet();openCard(k)}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+
+/* ---------- BILIM ---------- */
+var CHEV='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function renderCards(){
+  $("#cards").innerHTML=KORDER.map(function(id){
+    var c=K[id],seen={};c[1].forEach(function(f){f[1].forEach(function(n){seen[n]=1})});
+    var from=Object.keys(seen).map(function(n){return "M"+n}).join(", ");
+    return '<div class="acc" id="k-'+id+'"><button type="button" aria-expanded="false"><span>'+esc(c[0])+'</span>'+CHEV+'</button>'+
+    '<div class="in" hidden><ul>'+c[1].map(function(f){return '<li>'+esc(f[0])+'</li>'}).join("")+'</ul>'+(c[2]?'<div class="note">'+esc(c[2])+'</div>':'')+'<div class="from">Manba: '+from+' (Ma\'lumot bo\'limida)</div></div></div>';
+  }).join("");
+}
+$("#cards").addEventListener("click",function(e){
+  var b=e.target.closest(".acc > button");if(!b)return;
+  var a=b.parentNode,open=!a.classList.contains("open");
+  a.classList.toggle("open",open);b.setAttribute("aria-expanded",open?"true":"false");$(".in",a).hidden=!open;
+});
+function openCard(id){
+  location.hash="#bilim";
+  setTimeout(function(){var a=$("#k-"+id);if(!a)return;a.classList.add("open");$("button",a).setAttribute("aria-expanded","true");$(".in",a).hidden=false;a.scrollIntoView({block:"start"})},40);
+}
+function renderLug(){
+  $("#fg").innerHTML=LUG.map(function(p,i){return '<button type="button" class="fc" aria-pressed="false" data-i="'+i+'"><span class="k">Lotincha</span><span class="v lat">'+esc(p[0])+'</span></button>'}).join("");
+}
+$("#fg").addEventListener("click",function(e){
+  var b=e.target.closest(".fc");if(!b)return;
+  var on=b.getAttribute("aria-pressed")!=="true",p=LUG[+b.getAttribute("data-i")];
+  b.setAttribute("aria-pressed",on?"true":"false");
+  b.innerHTML=on?'<span class="k">O\'zbekcha</span><span class="v">'+esc(p[1])+'</span>':'<span class="k">Lotincha</span><span class="v lat">'+esc(p[0])+'</span>';
+});
+
+/* ---------- MA'LUMOT ---------- */
+function renderInfo(){
+  ["N","A"].forEach(function(t){$("#g"+t).innerHTML=GRADES[t].map(function(g){return '<div class="g g'+g[0]+'"><b>'+g[0]+'</b><span>'+esc(g[1])+'</span></div>'}).join("")});
+  $("#srcs").innerHTML=SRC.map(function(s,i){
+    return '<div class="src"><h3>M'+(i+1)+'. '+esc(s.t)+'</h3><span class="small">'+esc(s.w)+'</span><span class="badge '+s.s+'">'+STAT[s.s]+'</span>'+(s.n?'<span class="small">'+esc(s.n)+'</span>':'')+'<a class="btn" href="'+s.u+'" target="_blank" rel="noopener">Ochish</a></div>';
+  }).join("");
+}
+
+/* ---------- TEST ---------- */
+var qi=0,score=0,answered=false,wrong=[];
+function renderQuiz(){
+  var box=$("#quiz");
+  if(qi>=QZ.length){
+    var pct=Math.round(score/QZ.length*100);
+    var msg=pct>=85?"A'lo natija.":pct>=60?"Yaxshi. Xato qilingan mavzularni Bilim bo'limida qayta ko'ring.":"Bilim bo'limini o'qib chiqib, testni qayta ishlang.";
+    box.innerHTML='<div class="qtop"><span>NATIJA</span></div><div class="score">'+score+' / '+QZ.length+'</div><p>'+msg+'</p>'+
+    (wrong.length?'<div class="expl"><b>Qayta ko\'ring:</b><br>'+wrong.map(function(i){return '• '+esc(QZ[i][0])}).join('<br>')+'</div>':'')+
+    '<button class="btn main" type="button" id="again">Qayta boshlash</button>';
+    $("#again").addEventListener("click",function(){qi=0;score=0;wrong=[];renderQuiz()});return;
+  }
+  var q=QZ[qi];answered=false;
+  box.innerHTML='<div class="qtop"><span>SAVOL '+(qi+1)+' / '+QZ.length+'</span><span>To\'g\'ri: '+score+'</span></div><div class="prog"><i style="width:'+(qi/QZ.length*100)+'%"></i></div>'+
+  '<div class="q">'+esc(q[0])+'</div><div class="opts">'+q[1].map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'"><span class="l">'+"ABCD".charAt(i)+'</span><span>'+esc(o)+'</span></button>'}).join("")+'</div><div id="fb"></div>';
+}
+$("#quiz").addEventListener("click",function(e){
+  var b=e.target.closest(".opt");if(!b||answered)return;
+  answered=true;var q=QZ[qi],pick=+b.getAttribute("data-i"),ok=pick===q[2];
+  if(ok)score++;else wrong.push(qi);
+  $$(".opt").forEach(function(o,i){o.disabled=true;
+    if(i===q[2]){o.classList.add("right");o.insertAdjacentHTML("beforeend",'<span class="s" aria-label="To\'g\'ri">✓</span>')}
+    else if(i===pick){o.classList.add("wrong");o.insertAdjacentHTML("beforeend",'<span class="s" aria-label="Noto\'g\'ri">✗</span>')}});
+  $("#fb").innerHTML='<div class="expl"><b>'+(ok?"To'g'ri. ":"Noto'g'ri. ")+'</b>'+esc(q[3])+'</div><button class="btn main" type="button" id="nextQ" style="margin-top:12px">'+(qi===QZ.length-1?"Natijani ko'rish":"Keyingi savol")+'</button>';
+  $("#nextQ").addEventListener("click",function(){qi++;renderQuiz();window.scrollTo(0,0)});
+  $("#nextQ").focus({preventScroll:true});
+});
+
+renderList();renderCards();renderLug();renderInfo();renderQuiz();route();
+</script>
+
+</body>
+</html>
