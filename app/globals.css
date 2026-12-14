@@ -1,22 +1,13 @@
 /* Dizayn: telefon ilovasi ustuni. Yuqorida sarlavha, pastda 4 ta tab, mavzu tafsiloti pastdan chiqadigan oynada. */
 :root {
-  --paper: #eef2ee; --card: #fbfcfa; --ink: #15221d; --muted: #4f5f56; --line: #d0dad2;
-  --leaf: #1f5d46; --on-leaf: #ffffff; --tint: #e0ebe4;
+  --paper: #eaf4fb; --card: #fbfdff; --ink: #12202b; --muted: #475d6e; --line: #cddfec;
+  --leaf: #0b6fa8; --on-leaf: #ffffff; --tint: #d9ecf8;
   --gentian: #4a3a9c; --gentian-tint: #e9e6f6; --lugol: #9c5207; --lugol-tint: #f6e9d8;
-  --ok: #1b7444; --ok-tint: #ddf0e4; --on-ok: #ffffff; --bad: #b3261e; --bad-tint: #f8e0de; --bar: #f7faf7;
+  --ok: #1b7444; --ok-tint: #ddf0e4; --on-ok: #ffffff; --bad: #b3261e; --bad-tint: #f8e0de; --bar: #f4f9fd;
   --f-d: var(--font-d), system-ui, "Segoe UI", sans-serif;
   --f-b: var(--font-b), system-ui, "Segoe UI", sans-serif;
   --f-m: var(--font-m), ui-monospace, Consolas, monospace;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0f1713; --card: #16211b; --ink: #e6eee8; --muted: #a3b3a9; --line: #2c3c32;
-    --leaf: #72cfa2; --on-leaf: #0c1510; --tint: #1d2d25;
-    --gentian: #b1a5ff; --gentian-tint: #26233f; --lugol: #f2a650; --lugol-tint: #35261a;
-    --ok: #6fd39a; --ok-tint: #183326; --on-ok: #0c1510; --bad: #ff8f86; --bad-tint: #3a1d1b; --bar: #121c17;
-    color-scheme: dark;
-  }
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -55,7 +46,7 @@ main { padding-top: 18px; padding-bottom: calc(96px + env(safe-area-inset-bottom
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); font-weight: 600; text-decoration: none; color: var(--ink); padding: 0 16px; text-align: center; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn.main { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
-.btn.ok { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
+.btn.ok { background: #084f78; border-color: #084f78; color: #ffffff; }
 
 /* mavzular ro'yxati */
 .sem { font: 600 13px var(--f-m); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
@@ -67,8 +58,8 @@ main { padding-top: 18px; padding-bottom: calc(96px + env(safe-area-inset-bottom
 .row .t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .row .m { display: block; font: 400 12px var(--f-m); color: var(--muted); margin-top: 4px; }
 .row .c { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; color: transparent; }
-.row.done { background: var(--ok-tint); }
-.row.done .c { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
+.row.done { background: var(--tint); }
+.row.done .c { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
 .empty { padding: 28px 12px; text-align: center; color: var(--muted); }
 
 /* tafsilot oynasi (native <dialog>) */
@@ -179,7 +170,7 @@ details.d .in { padding: 0 16px 16px; display: grid; gap: 10px; font-size: 15px;
 .tree .grp { border: 1px solid var(--line); border-top: 4px solid var(--c, var(--leaf)); border-radius: 12px; padding: 10px 12px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
 .tree .grp:nth-child(4n + 2) { --c: var(--gentian); }
 .tree .grp:nth-child(4n + 3) { --c: var(--lugol); }
-.tree .grp:nth-child(4n + 4) { --c: var(--ok); }
+.tree .grp:nth-child(4n + 4) { --c: #3f8fc4; }
 .tree .grp b { font: 600 15px var(--f-d); }
 .tree .grp ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 3px; }
 

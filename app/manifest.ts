@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Ishchi o'quv dasturi, bilim kartalari, lug'at va test",
     start_url: "/",
     display: "standalone",
-    background_color: "#eef2ee",
-    theme_color: "#1f5d46",
+    background_color: "#eaf4fb",
+    theme_color: "#0b6fa8",
     lang: "uz",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
   };
