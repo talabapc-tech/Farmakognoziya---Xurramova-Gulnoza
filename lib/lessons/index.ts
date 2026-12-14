@@ -23,6 +23,11 @@ export function lessonNumberFor(n: number): number | null {
   return same ? same.n : null;
 }
 
+/** Mavzu bosilganda ochiladigan sahifa: nazariy mavzu uchun dars, amaliy mavzu uchun mavzu sahifasi. */
+export function topicHref(n: number): string {
+  return hasLesson(n) ? `/dars/${n}/` : `/mavzu/${n}/`;
+}
+
 export function groupTitleOf(n: number): string {
   const g = groups.find((x) => x.id === topics[n - 1].group);
   return g ? g.title : "";

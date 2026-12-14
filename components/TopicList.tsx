@@ -1,10 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useMemo, useState } from "react";
 import { groupOf, topics } from "@/lib/data";
-import { hasLesson } from "@/lib/lessons";
+import { hasLesson, topicHref } from "@/lib/lessons";
 import { useProgress } from "./ProgressProvider";
-import TopicSheet from "./TopicSheet";
 
 type Filter = "all" | "N" | "A" | "D";
 
@@ -19,7 +19,6 @@ export default function TopicList() {
   const { isDone } = useProgress();
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
-  const [open, setOpen] = useState<number | null>(null);
 
   const q = query.trim().toLowerCase();
   const shown = useMemo(
@@ -62,7 +61,7 @@ export default function TopicList() {
           return (
             <Fragment key={t.n}>
               {newSem && <div className="sem">{t.sem === 3 ? "III" : "IV"} semestr</div>}
-              <button type="button" className={`row ${t.type}${done ? " done" : ""}`} onClick={() => setOpen(t.n)}>
+              <Link href={topicHref(t.n)} className={`row ${t.type}${done ? " done" : ""}`}>
                 <span className="n">{t.n}</span>
                 <span>
                   <span className="t">{t.title}</span>
@@ -74,13 +73,11 @@ export default function TopicList() {
                 <span className="c" aria-hidden="true">
                   ✓
                 </span>
-              </button>
+              </Link>
             </Fragment>
           );
         })}
       </div>
-
-      {open !== null && <TopicSheet n={open} onClose={() => setOpen(null)} onSelect={setOpen} />}
     </>
   );
 }

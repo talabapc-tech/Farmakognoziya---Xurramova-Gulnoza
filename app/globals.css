@@ -51,7 +51,7 @@ main { padding-top: 18px; padding-bottom: calc(96px + env(safe-area-inset-bottom
 /* mavzular ro'yxati */
 .sem { font: 600 13px var(--f-m); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
 .list { display: grid; gap: 8px; }
-.row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; width: 100%; min-height: 72px; text-align: left; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 14px; padding: 12px 14px; }
+.row { text-decoration: none; color: inherit; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; width: 100%; min-height: 72px; text-align: left; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 14px; padding: 12px 14px; }
 .row.N { --c: var(--gentian); }
 .row.A { --c: var(--lugol); }
 .row .n { font: 500 14px var(--f-m); color: var(--muted); min-width: 26px; }
