@@ -29,7 +29,7 @@ export default async function Page({ params }: { params: Promise<{ n: string }> 
   const quizId = "savollar";
 
   return (
-    <article className="page" aria-label={`${lesson.n}-dars`}>
+    <article className="page lesson" aria-label={`${lesson.n}-dars`}>
       <Link className="back-link" href="/">
         ‹ Mavzular
       </Link>
@@ -44,6 +44,7 @@ export default async function Page({ params }: { params: Promise<{ n: string }> 
         <p className="sub">{lesson.lead}</p>
       </header>
 
+      <div className="lbody">
       <nav className="toc" aria-label="Dars bo'limlari">
         {lesson.sections.map((s, k) => (
           <a key={s.title} href={`#b${k + 1}`}>
@@ -53,6 +54,7 @@ export default async function Page({ params }: { params: Promise<{ n: string }> 
         <a href={`#${quizId}`}>Savollar</a>
       </nav>
 
+      <div className="lcontent">
       {lesson.sections.map((s, k) => (
         <section key={s.title} id={`b${k + 1}`} className="sect">
           <h2>
@@ -77,6 +79,8 @@ export default async function Page({ params }: { params: Promise<{ n: string }> 
       </section>
 
       <LessonFooter n={lesson.n} prev={prev} next={next} />
+      </div>
+      </div>
     </article>
   );
 }

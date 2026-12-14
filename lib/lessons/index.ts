@@ -4,8 +4,11 @@ import { lessonsA } from "./a";
 import { lessonsB } from "./b";
 import { lessonsC } from "./c";
 import { lessonsD } from "./d";
+import { extraQuiz } from "./extra";
 
-export const lessons: Lesson[] = [...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD].sort((a, b) => a.n - b.n);
+export const lessons: Lesson[] = [...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD]
+  .map((l) => ({ ...l, quiz: [...l.quiz, ...(extraQuiz[l.n] ?? [])] }))
+  .sort((a, b) => a.n - b.n);
 
 export function lessonByN(n: number): Lesson | undefined {
   return lessons.find((l) => l.n === n);

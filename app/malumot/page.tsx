@@ -25,7 +25,7 @@ function Grades({ kind }: { kind: "N" | "A" }) {
 
 export default function Page() {
   return (
-    <section className="page" aria-label="Ma'lumot">
+    <section className="page two" aria-label="Ma'lumot">
       <h1 className="title">Ma&apos;lumot</h1>
 
       <div className="box">

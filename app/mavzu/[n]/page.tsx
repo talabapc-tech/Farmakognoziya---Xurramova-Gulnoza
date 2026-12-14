@@ -27,7 +27,7 @@ export default async function Page({ params }: { params: Promise<{ n: string }> 
   const lessonN = lessonNumberFor(n);
 
   return (
-    <article className="page" aria-label={`${n}-mavzu`}>
+    <article className="page narrow" aria-label={`${n}-mavzu`}>
       <Link className="back-link" href="/">
         ‹ Mavzular
       </Link>
