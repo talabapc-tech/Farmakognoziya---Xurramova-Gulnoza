@@ -172,6 +172,14 @@ main { padding-top: 40px; padding-bottom: calc(112px + env(safe-area-inset-botto
 .spec .part { font: 500 12px var(--f-b); color: var(--muted); }
 .spec .plat { font: italic 500 14px var(--f-m); color: var(--leaf); }
 
+.pl.mono { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.mono-item summary { display: grid; gap: 3px; cursor: pointer; list-style: none; position: relative; padding-right: 22px; }
+.mono-item summary::-webkit-details-marker { display: none; }
+.mono-item summary::after { content: "›"; position: absolute; right: 0; top: 2px; font: 400 22px var(--f-b); color: var(--muted); transform: rotate(90deg); transition: transform 0.15s; }
+.mono-item[open] summary::after { transform: rotate(-90deg); }
+.mono-item dl { margin: 12px 0 0; display: grid; gap: 8px; font-size: 14px; }
+.mono-item dt { font: 700 12px var(--f-b); color: var(--muted); }
+.mono-item dd { margin: 2px 0 0; }
 .cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
 .cmp > div { border-radius: 18px; padding: 14px; background: var(--card); border-top: 4px solid var(--leaf); display: grid; gap: 6px; align-content: start; }
 .cmp > .side1 { border-top-color: #e08a00; }

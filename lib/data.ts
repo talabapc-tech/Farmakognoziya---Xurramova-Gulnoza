@@ -1001,6 +1001,314 @@ export const vocab: Term[] = [
   {
     "latin": "Gallae tursicae",
     "uz": "turk gallasi (tanin manbai)"
+  },
+  {
+    "latin": "Radices Althaeae",
+    "uz": "gulxayri ildizi"
+  },
+  {
+    "latin": "Folia Farfarae",
+    "uz": "ko'ka (oqqaldirmoq) bargi"
+  },
+  {
+    "latin": "Flores Tiliae",
+    "uz": "jo'ka (lipa) guli"
+  },
+  {
+    "latin": "Fructus Rosae",
+    "uz": "na'matak mevasi"
+  },
+  {
+    "latin": "Fructus Hippophaes",
+    "uz": "chakanda mevasi"
+  },
+  {
+    "latin": "Flores Calendulae",
+    "uz": "tirnoqgul guli"
+  },
+  {
+    "latin": "Folia Urticae",
+    "uz": "gazanda bargi"
+  },
+  {
+    "latin": "Herba Bursae pastoris",
+    "uz": "jag'-jag' yer ustki qismi"
+  },
+  {
+    "latin": "Flores Lagochili",
+    "uz": "bo'zulang guli"
+  },
+  {
+    "latin": "Oleum Jecoris Aselli",
+    "uz": "baliq moyi"
+  },
+  {
+    "latin": "Oleum Amygdalarum",
+    "uz": "bodom moyi"
+  },
+  {
+    "latin": "Fructus Coriandri",
+    "uz": "kashnich mevasi"
+  },
+  {
+    "latin": "Fructus Anisi vulgaris",
+    "uz": "arpabodiyon mevasi"
+  },
+  {
+    "latin": "Fructus Foeniculi",
+    "uz": "ukrop (arpabodiyon) mevasi"
+  },
+  {
+    "latin": "Folia Menthae piperitae",
+    "uz": "qalampir yalpiz bargi"
+  },
+  {
+    "latin": "Folia Salviae",
+    "uz": "marmarak (mavrak) bargi"
+  },
+  {
+    "latin": "Herba Thymi",
+    "uz": "tog'jambul yer ustki qismi"
+  },
+  {
+    "latin": "Herba Serpylli",
+    "uz": "chabrets yer ustki qismi"
+  },
+  {
+    "latin": "Herba Origani",
+    "uz": "tog'rayxon yer ustki qismi"
+  },
+  {
+    "latin": "Flores Chamomillae",
+    "uz": "moychechak guli"
+  },
+  {
+    "latin": "Flores Arnicae",
+    "uz": "arnika guli"
+  },
+  {
+    "latin": "Rhizomata et radices Inulae",
+    "uz": "andiz ildizpoyasi va ildizi"
+  },
+  {
+    "latin": "Herba Millefolii",
+    "uz": "bo'ymodaron yer ustki qismi"
+  },
+  {
+    "latin": "Herba Absinthii",
+    "uz": "achchiq shuvoq yer ustki qismi"
+  },
+  {
+    "latin": "Folia Eucalypti",
+    "uz": "evkalipt bargi"
+  },
+  {
+    "latin": "Fructus Juniperi",
+    "uz": "archa qubbasi"
+  },
+  {
+    "latin": "Rhizomata cum radicibus Valerianae",
+    "uz": "valeriana ildizpoyasi bilan ildizi"
+  },
+  {
+    "latin": "Rhizomata Calami",
+    "uz": "igir ildizpoyasi"
+  },
+  {
+    "latin": "Strobuli Lupuli",
+    "uz": "qulmoq qubbasi"
+  },
+  {
+    "latin": "Folia Stramonii",
+    "uz": "bangidevona bargi"
+  },
+  {
+    "latin": "Folia Hyoscyami",
+    "uz": "mingdevona bargi"
+  },
+  {
+    "latin": "Fructus Capsici",
+    "uz": "qalampir (garmdori) mevasi"
+  },
+  {
+    "latin": "Herba Chelidonii",
+    "uz": "qoncho'p yer ustki qismi"
+  },
+  {
+    "latin": "Radix Rauwolfiae",
+    "uz": "rauvolfiya ildizi"
+  },
+  {
+    "latin": "Semina Strychni",
+    "uz": "chilibuxa urug'i"
+  },
+  {
+    "latin": "Herba Ephedrae",
+    "uz": "efedra yer ustki qismi"
+  },
+  {
+    "latin": "Folia Theae",
+    "uz": "choy bargi"
+  },
+  {
+    "latin": "Semina Sinapis",
+    "uz": "xantal urug'i"
+  },
+  {
+    "latin": "Folia Menyanthidis trifoliatae",
+    "uz": "uchbarg bargi"
+  },
+  {
+    "latin": "Radices Taraxaci",
+    "uz": "qoqi ildizi"
+  },
+  {
+    "latin": "Folia Digitalis",
+    "uz": "angishvonagul bargi"
+  },
+  {
+    "latin": "Semina Strophanthi",
+    "uz": "strofant urug'i"
+  },
+  {
+    "latin": "Herba Adonidis vernalis",
+    "uz": "bahorgi adonis yer ustki qismi"
+  },
+  {
+    "latin": "Folia et flores Convallariae",
+    "uz": "marvaridgul bargi va guli"
+  },
+  {
+    "latin": "Radices Glycyrrhizae",
+    "uz": "qizilmiya ildizi"
+  },
+  {
+    "latin": "Radices Ginseng",
+    "uz": "jenshen ildizi"
+  },
+  {
+    "latin": "Rhizomata cum radicibus Dioscoreae",
+    "uz": "yams ildizpoyasi bilan ildizi"
+  },
+  {
+    "latin": "Herba Tribuli",
+    "uz": "temirtikan yer ustki qismi"
+  },
+  {
+    "latin": "Folia Uvae ursi",
+    "uz": "toloknyanka bargi"
+  },
+  {
+    "latin": "Folia Vitis idaeae",
+    "uz": "brusnika bargi"
+  },
+  {
+    "latin": "Radices Rhodiolae",
+    "uz": "rodiola ildizi"
+  },
+  {
+    "latin": "Rhizomata Filicis maris",
+    "uz": "erkak paparotnik ildizpoyasi"
+  },
+  {
+    "latin": "Folia et fructus Sennae",
+    "uz": "sano bargi va mevasi"
+  },
+  {
+    "latin": "Cortex Frangulae",
+    "uz": "frangula po'stlog'i"
+  },
+  {
+    "latin": "Radix Rhei",
+    "uz": "rovoch ildizi"
+  },
+  {
+    "latin": "Fructus Rhamni catharticae",
+    "uz": "tog'jumrut mevasi"
+  },
+  {
+    "latin": "Radices Rumicis conferti",
+    "uz": "otquloq ildizi"
+  },
+  {
+    "latin": "Aloe",
+    "uz": "sabur (aloe quritilgan shirasi)"
+  },
+  {
+    "latin": "Fructus et flores Sophorae japonicae",
+    "uz": "yapon sofora mevasi va guli"
+  },
+  {
+    "latin": "Fructus et flores Crataegi",
+    "uz": "do'lana mevasi va guli"
+  },
+  {
+    "latin": "Herba Leonuri",
+    "uz": "arslonquyruq yer ustki qismi"
+  },
+  {
+    "latin": "Radices Scutellariae baicalensis",
+    "uz": "baykal ko'kamaroni ildizi"
+  },
+  {
+    "latin": "Herba Polygoni hydropiperis",
+    "uz": "achchiq taron yer ustki qismi"
+  },
+  {
+    "latin": "Herba Polygoni avicularis",
+    "uz": "qushtaron yer ustki qismi"
+  },
+  {
+    "latin": "Flores Helichrysi arenarii",
+    "uz": "qumloq bo'znoch guli"
+  },
+  {
+    "latin": "Flores Tanaceti",
+    "uz": "dastarbosh guli"
+  },
+  {
+    "latin": "Herba Bidentis",
+    "uz": "qoraqiz yer ustki qismi"
+  },
+  {
+    "latin": "Herba Equiseti arvensis",
+    "uz": "dala qirqbo'g'imi yer ustki qismi"
+  },
+  {
+    "latin": "Gallae chinensis",
+    "uz": "xitoy gallasi"
+  },
+  {
+    "latin": "Folia Rhus coriariae",
+    "uz": "sumak bargi"
+  },
+  {
+    "latin": "Rhizomata Bistortae",
+    "uz": "ilonsimon taron ildizpoyasi"
+  },
+  {
+    "latin": "Rhizomata Tormentillae",
+    "uz": "g'ozpanja ildizpoyasi"
+  },
+  {
+    "latin": "Herba Hyperici",
+    "uz": "qizilpoycha (dalachoy) yer ustki qismi"
+  },
+  {
+    "latin": "Fungus betulinus",
+    "uz": "chaga (qayin zamburug'i)"
+  },
+  {
+    "latin": "Folia Orthosiphonis",
+    "uz": "ortosifon (buyrak choyi) bargi"
+  },
+  {
+    "latin": "Propolis",
+    "uz": "propolis (asalari elimi)"
+  },
+  {
+    "latin": "Hirudines",
+    "uz": "zuluklar"
   }
 ];
 
@@ -1269,6 +1577,22 @@ export const sources: Source[] = [
     "where": "IntechOpen · 2019 · 320 bet",
     "status": "cat",
     "note": "Faqat bob nomlari o'qildi."
+  },
+  {
+    "id": 11,
+    "url": "",
+    "title": "Ma'ruza matnlari (1–22-ma'ruza, .docx)",
+    "where": "Kurs materiallari · o'qituvchi materiallari",
+    "status": "full",
+    "note": "Fayllar to'liq o'qildi. Ma'ruzalardagi ba'zi nom va raqamlar tekshirilib, aniq bo'lmaganlari kiritilmadi."
+  },
+  {
+    "id": 12,
+    "url": "",
+    "title": "Mavzular bo'yicha taqdimotlar (.ppt, .pptx, 39 ta)",
+    "where": "Kurs materiallari · o'qituvchi materiallari",
+    "status": "part",
+    "note": "Barcha taqdimotlarning matni ajratib olindi, lekin faqat alkaloidlar taqdimoti batafsil ko'rildi. Qolganlari ma'ruza matnlarini takrorlaydi."
   }
 ];
 

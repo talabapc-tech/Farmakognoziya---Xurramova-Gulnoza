@@ -1,5 +1,18 @@
 import type { Question } from "./data";
 
+/** O'simlik monografiyasi: nomi, oilasi, tarkibi, qo'llanilishi va preparatlari (ma'ruza matnlari asosida). */
+export interface MonoItem {
+  uz: string;
+  latin: string;
+  /** Dori xom ashyosi qismi: barg, ildiz, meva va hokazo. */
+  part: string;
+  family?: string;
+  tarkib?: string;
+  use?: string;
+  prep?: string;
+  note?: string;
+}
+
 /** Darsdagi bitta chizma yoki matn bloki. */
 export type Block =
   | { t: "p"; text: string }
@@ -14,7 +27,9 @@ export type Block =
   | { t: "time"; title: string; items: { when: string; what: string }[] }
   | { t: "plants"; title: string; items: { uz: string; latin: string; part: string; use: string }[] }
   | { t: "compare"; title: string; a: { name: string; points: string[] }; b: { name: string; points: string[] } }
-  | { t: "scale"; title: string; stops: { label: string; color: string }[]; note?: string };
+  | { t: "scale"; title: string; stops: { label: string; color: string }[]; note?: string }
+  | { t: "mono"; title: string; items: MonoItem[] };
+
 
 export interface Section {
   title: string;

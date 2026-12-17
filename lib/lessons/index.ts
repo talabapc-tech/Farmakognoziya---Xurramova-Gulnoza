@@ -1,13 +1,34 @@
 import { groups, topics } from "../data";
-import type { Lesson } from "../lesson-types";
+import type { Lesson, Section } from "../lesson-types";
 import { lessonsA } from "./a";
 import { lessonsB } from "./b";
 import { lessonsC } from "./c";
 import { lessonsD } from "./d";
 import { extraQuiz } from "./extra";
+import { materialsA } from "./materials-a";
+import { materialsB } from "./materials-b";
+import { materialsC } from "./materials-c";
+import { materialsD } from "./materials-d";
+import { materialsQuiz } from "./materials-quiz";
+
+/** Kurs materiallari (ma'ruza matnlari) asosida qo'shilgan bo'limlar. Kalit: mavzu raqami. */
+const materialSections: Record<number, Section[]> = {
+  ...materialsA,
+  ...materialsB,
+  ...materialsC,
+  ...materialsD,
+};
 
 export const lessons: Lesson[] = [...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD]
-  .map((l) => ({ ...l, quiz: [...l.quiz, ...(extraQuiz[l.n] ?? [])] }))
+  .map((l) => {
+    const more = materialSections[l.n] ?? [];
+    return {
+      ...l,
+      sections: [...l.sections, ...more],
+      minutes: l.minutes + more.length * 2,
+      quiz: [...l.quiz, ...(extraQuiz[l.n] ?? []), ...(materialsQuiz[l.n] ?? [])],
+    };
+  })
   .sort((a, b) => a.n - b.n);
 
 export function lessonByN(n: number): Lesson | undefined {

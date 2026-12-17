@@ -230,6 +230,52 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
               </Card>
             );
 
+          case "mono":
+            return (
+              <Card key={i} title={b.title}>
+                <div className="pl mono">
+                  {b.items.map((x, k) => (
+                    <details key={`${x.latin}-${k}`} className="spec mono-item">
+                      <summary>
+                        <span className="part">
+                          {x.part}
+                          {x.family ? ` · ${x.family}` : ""}
+                        </span>
+                        <b>{x.uz}</b>
+                        <span className="plat">{x.latin}</span>
+                      </summary>
+                      <dl>
+                        {x.tarkib && (
+                          <>
+                            <dt>Tarkibi</dt>
+                            <dd>{x.tarkib}</dd>
+                          </>
+                        )}
+                        {x.use && (
+                          <>
+                            <dt>Qo&apos;llanilishi</dt>
+                            <dd>{x.use}</dd>
+                          </>
+                        )}
+                        {x.prep && (
+                          <>
+                            <dt>Preparatlari</dt>
+                            <dd>{x.prep}</dd>
+                          </>
+                        )}
+                        {x.note && (
+                          <>
+                            <dt>Eslatma</dt>
+                            <dd>{x.note}</dd>
+                          </>
+                        )}
+                      </dl>
+                    </details>
+                  ))}
+                </div>
+              </Card>
+            );
+
           case "compare":
             return (
               <Card key={i} title={b.title}>
